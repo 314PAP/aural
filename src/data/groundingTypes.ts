@@ -77,8 +77,6 @@ export interface UiCopy {
   completionSentence: string;
   footerLinkLabel: string;
   footerLinkAria: string;
-  hubLinkLabel: string;
-  hubLinkAria: string;
   updatesButtonLabel: string;
   updatesButtonAria: string;
   updatesTitle: string;

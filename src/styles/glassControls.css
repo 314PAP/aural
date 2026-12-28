@@ -16,14 +16,14 @@
 }
 
 .glass-cube-header {
-  min-width: min(10.6vw, 10.6dvh, 2.75rem);
-  min-height: min(10.6vw, 10.6dvh, 2.75rem);
-  padding: min(1.4vw, 1dvh, 0.45rem) min(2.2vw, 2dvh, 0.85rem);
+  min-width: min(12.2vw, 11.4dvh, 2.95rem);
+  min-height: min(12.2vw, 11.4dvh, 2.95rem);
+  padding: min(1.5vw, 1dvh, 0.48rem) min(2.4vw, 2dvh, 0.9rem);
 }
 
 .glass-cube-action {
-  min-height: min(12vw, 10.8dvh, 3.15rem);
-  padding: min(2.6vw, 1.7dvh, 0.82rem) min(4.6vw, 4.4dvh, 1.9rem);
+  min-height: min(13.4vw, 11.2dvh, 3.35rem);
+  padding: min(3vw, 1.8dvh, 0.9rem) min(5.4vw, 4.6dvh, 2rem);
 }
 
 .glass-cube-btn {
@@ -58,9 +58,9 @@
 }
 
 .glass-cube-key {
-  width: min(14.8vw, 11.2dvh, 4.75rem);
+  width: min(100%, 16vw, 11.8dvh, 4.9rem);
   aspect-ratio: 1 / 1;
-  border-radius: min(3.2vw, 2.2dvh, 1.08rem);
+  border-radius: min(3.4vw, 2.3dvh, 1.12rem);
   border: 1.5px solid rgba(var(--cube-rgb), 0.82);
   background:
     radial-gradient(circle at 30% 26%, rgba(var(--cube-rgb), 0.24) 0%, transparent 50%),
@@ -76,7 +76,7 @@
 
 @media (orientation: landscape) and (max-height: 560px) {
   .glass-cube-key {
-    width: min(8.6vw, 13.6dvh, 3.8rem);
+    width: min(100%, 8.6vw, 13.6dvh, 3.8rem);
   }
 
   .glass-cube-action {

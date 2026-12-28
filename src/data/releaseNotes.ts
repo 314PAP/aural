@@ -14,19 +14,17 @@ export const APP_RELEASES: readonly ReleaseEntry[] = [
     version: '1.4.0',
     date: '2026-12-28',
     title: {
-      cs: 'Responzivita, aktualizace PWA a rozcestník',
-      en: 'Responsiveness, PWA updates & creator hub',
+      cs: 'Responzivita a aktualizace PWA',
+      en: 'Responsiveness & PWA updates',
     },
     items: {
       cs: [
         'Poměrové rozvržení pro mobily na výšku i na šířku (včetně Samsung Galaxy S24 Ultra), tablety i počítače.',
         'Detekce nové verze aplikace přes service worker s přehlednou nabídkou aktualizace a přehledem novinek.',
-        'Viditelný odkaz na rozcestník dalších aplikací a her PIPAP.',
       ],
       en: [
         'Proportional layout across portrait and landscape phones, tablets, and desktops.',
         'Service worker update detection with a clear update prompt and release notes view.',
-        'Visible link to the PIPAP creator hub of apps and games.',
       ],
     },
   },

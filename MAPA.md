@@ -23,7 +23,7 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **
 | `src/hooks/usePWAInstall.ts` | Hook pro instalaci PWA (`beforeinstallprompt`, `appinstalled`, detekce `standalone` a iOS Safari). |
 | `src/hooks/useAppUpdates.ts` | Hook pro registraci Service Workeru (`virtual:pwa-register/react`), detekci nové verze (`needRefresh`), kontrolu při návratu do okna a ruční kontrolu aktualizací. |
 | `src/hooks/usePressPulse.ts` | Taktilní zpětná vazba tlačítek (`pressedKey`, `triggerPress`) pro zamačknutí dovnitř do skla a návrat. |
-| `src/data/groundingTypes.ts` | TypeScript typy včetně rozšířené `MandalaConfig` (`accentAltRgb`, `deepRgb`) a `UiCopy` pro `Ukončit`, instalaci PWA, rozcestník a aktualizace. |
+| `src/data/groundingTypes.ts` | TypeScript typy včetně rozšířené `MandalaConfig` (`accentAltRgb`, `deepRgb`) a `UiCopy` pro `Ukončit`, instalaci PWA a aktualizace. |
 | `src/data/groundingSteps.ts` | Syté víceodstínové palety bez bílé pro všechny kroky (`MENU_PALETTE`, `COMPLETE_PALETTE`, `GROUNDING_STEPS`), parametry mandaly, pentatonické tóny a texty CS/EN. |
 | `src/data/releaseNotes.ts` | Aktuální verze aplikace (`APP_VERSION`) a dvojjazyčný seznam aktualizací (`APP_RELEASES`) v češtině i angličtině. |
 | `src/utils/groundingLogic.ts` | Čistá logika navigace, interpolace mandaly, plynulý kubický přechod (`computeSmoothBlend`), časování závěrečné melodie (`getCompletionMelodySchedule`), URL parametrů a ukládání jazyka. |
@@ -34,7 +34,7 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **
 | `src/components/SacredGeometryBackdrop.tsx` | Živé barevné tvary a dvouvrstvá protiběžná svítící posvátná geometrie s průsečíkovými uzly, hvězdným prachem a lomovými oblouky. |
 | `src/components/MandalaStage.tsx` | Celoplošné plátno za sklem kombinující celoplošné animace okolo mandaly, hladký přechod tvarů a vycentrovanou dotykovou plochu mandaly. |
 | `src/components/NumberAnnouncement.tsx` | Plovoucí číslo v barvě aktuálního kroku, které při přechodu jemně přiletí a odletí. |
-| `src/components/MusicalKeysBar.tsx` | Pět průhledných skleněných kostek se zaoblenými rohy přímo v desce (`.glass-cube-key`), s vnitřním krystalovým rytím, barevnou září, neonovým okrajem a zamačknutím dovnitř. |
+| `src/components/MusicalKeysBar.tsx` | Pět průhledných skleněných kostek v responzivní mřížce `grid-cols-5` přímo v desce (`.glass-cube-key`), s vnitřním krystalovým rytím, barevnou září, neonovým okrajem a zamačknutím dovnitř. |
 | `src/components/PWAInstallButton.tsx` | Skleněné tlačítko (kostka) instalace PWA v horní liště bez obalového rámečku (v `standalone` se skryje, na iOS otevře návod). |
 | `src/components/PWAUpdatePrompt.tsx` | Klidná skleněná nabídka v dolní části obrazovky při detekci nové verze Service Workeru (`Aktualizovat` / `Později`). |
 | `src/components/UpdatesModal.tsx` | Skleněné dialogové okno verze, kontroly aktualizací a přehledu novinek (`APP_RELEASES`) v češtině i angličtině. |
@@ -43,7 +43,7 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **
 | `src/components/StepMenuGrid.tsx` | Úvodní obrazovka přímo pod sklem bez rámečků navíc, s pěti hudebními kostkami a kostkami `Začít` / `Ukončit`. |
 | `src/components/StepPracticeView.tsx` | Krok s číslem ve větě, pěti hudebními kostkami a skleněnými kostkami `Zpět` / `Další` / `Dokončit` přímo na skle bez obalového rámečku. |
 | `src/components/CompletionView.tsx` | Závěrečná obrazovka s melodií na hudebních kostkách a skleněnými kostkami `Znovu` / `Ukončit` přímo na desce. |
-| `src/components/PipapFooter.tsx` | Bezrámečkový neonový odkaz `PIPAP : DEV` (Facebook `pipap.tvorba`), odkaz na rozcestník (`https://314pap.github.io/pipap-tvorba/`) a tlačítko verze / novinek (`UpdatesModal` + `PWAUpdatePrompt`). |
+| `src/components/PipapFooter.tsx` | Bezrámečkový neonový odkaz `PIPAP : DEV` (Facebook `pipap.tvorba`) a tlačítko verze / novinek (`UpdatesModal` + `PWAUpdatePrompt`). |
 
 ## Hlavní proměnné (`src/App.tsx`)
 
