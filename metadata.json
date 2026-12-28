@@ -1,0 +1,6 @@
+{
+  "name": "5-4-3-2-1 Uzemnění · Pipap",
+  "description": "Klidná relaxační webová aplikace pro techniku uzemnění 5-4-3-2-1 proti úzkosti v češtině i angličtině.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

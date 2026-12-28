@@ -1,0 +1,39 @@
+# MAPA.md — 5-4-3-2-1 Uzemnění
+
+Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. Každý zdrojový soubor dodržuje limit maximálně 420 řádků.
+
+## Soubory a moduly
+
+| Soubor | Role |
+| --- | --- |
+| `index.html` | HTML kostra (`lang="cs"`, `viewport-fit=cover`), načtení fontů `Plus Jakarta Sans` a `Manrope`. |
+| `metadata.json` | Název a popis aplikace pro AI Studio. |
+| `src/index.css` | Tailwind v4, bezrámečkový liquid glass & dark glassmorphism (2026), animované tekuté sklo na tlačítkách (`.liquid-btn-primary`, `.liquid-btn-glass`, `.oct-liquid-btn`), pomalé barevné svícení tlačítek (`.oct-glow-breath`, `primary-glass-glow`), plynoucí barevné pozadí (`.aurora-blob-*`), bezrámečkový neonový odkaz (`.pipap-dev-neon`), typografie `clamp()`, bezpečná zóna notch (`.safe-shell`). |
+| `src/main.tsx` | Vstupní bod React aplikace. |
+| `src/App.tsx` | Hlavní orchestrátor stavů, synchronizace palety přes `useLayoutEffect`, automatické spuštění hudby po prvním klepnutí, ukázková melodie na konci a klávesové zkratky (`1–5`, šipky, `Escape`). |
+| `src/data/groundingTypes.ts` | TypeScript typy včetně `StepPalette` pro monochromatické odstíny každého kroku. |
+| `src/data/groundingSteps.ts` | Palety (`MENU_PALETTE`, `COMPLETE_PALETTE`, `GROUNDING_STEPS`), parametry mandaly, pentatonické tóny a věty s číslem přímo v textu. |
+| `src/utils/groundingLogic.ts` | Čistá logika navigace, interpolace mandaly, časování závěrečné melodie (`getCompletionMelodySchedule`), URL parametrů a ukládání jazyka. |
+| `src/utils/groundingLogic.test.ts` | Jednotkové testy čisté logiky včetně závěrečné melodie (`node:test`). |
+| `src/utils/mandalaRenderer.ts` | Světelná mandala na Canvas 2D bez kruhového pozadí a bez vnitřní geometrie (čisté průsvitné lístky, světelná smítka, rozšiřující se světelná vlna ozvěny a zářivé jádro přímo nad posvátnou geometrií v pozadí). |
+| `src/utils/ambientAudio.ts` | Web Audio syntezátor (`CalmAudioEngine` / `calmAudio`) s prostorovým dozvukem, ambientním padem a křišťálovými tóny. |
+| `src/components/SacredGeometryBackdrop.tsx` | Živé pomalu plynoucí barevné tvary a posvátná geometrie prosvítající skrz tmavý matný skleněný film. |
+| `src/components/MandalaStage.tsx` | Otevřená bezrámečková mandala bez kruhového ohraničení, vznášející se jako světlo pod sklem. |
+| `src/components/NumberAnnouncement.tsx` | Plovoucí číslo v barvě aktuálního kroku, které při přechodu jemně přiletí a odletí. |
+| `src/components/MusicalKeysBar.tsx` | Pět průhledných osmiúhelníkových tlačítek z tekutého skla s lomem světla, odlesky, jemným barevným světelným pulzováním a animací pro melodii bez nápisů a čísel. |
+| `src/components/HeaderBar.tsx` | Bezešvá horní lišta z tmavého tekutého skla (název, hudba, karty, `CS / EN`). |
+| `src/components/StepMenuGrid.tsx` | Úsporné menu bez rámečku: krátká věta, tekutá skleněná tlačítka a sladěné `Začít`. |
+| `src/components/StepPracticeView.tsx` | Krok s číslem přímo ve větě, skleněnými osmiúhelníky a `Zpět` / `Další`. |
+| `src/components/CompletionView.tsx` | Závěrečná obrazovka s klidnou větou, ukázkovou melodií na osmiúhelnících a `Znovu` / `Karty`. |
+| `src/components/PipapFooter.tsx` | Bezrámečkový neonový animovaný odkaz `PIPAP : DEV` směřující na Facebook (`pipap.tvorba`). |
+
+## Hlavní proměnné (`src/App.tsx`)
+
+- `locale` (`'cs' | 'en'`) — aktuální jazyk uložený v `localStorage`.
+- `view` (`'menu' | 'step' | 'complete'`) — aktivní obrazovka.
+- `stepIndex` (`0–4`) — index kroku (`0` = 5 Vidím … `4` = 1 Chutnám).
+- `activePalette` (`StepPalette`) — odstíny aktuálního kroku aplikované přes `useLayoutEffect`.
+- `musicEnabled` (`boolean`) — stav automaticky spuštěné / vypnuté ambientní hudby.
+- `melodyNoteId` (`GroundingStepConfig['id'] | null`) — aktuálně rozsvícené tlačítko při závěrečné melodii.
+- `ripple` (`RippleSignal | null`) — osmiúhelníková světelná vlna uvnitř mandaly po stisku tlačítka.
+- `glide` (`GlideState | null`) — plovoucí číslo při přechodu kroku.
