@@ -8,6 +8,9 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. K
 | --- | --- |
 | `index.html` | HTML kostra (`lang="cs"`, `viewport-fit=cover`), načtení fontů `Plus Jakarta Sans` a `Manrope`. |
 | `metadata.json` | Název a popis aplikace pro AI Studio. |
+| `README.md` | Návod ke spuštění a bezpečnému nasazení na GitHub Pages (pravidla pro úpravy v AI Studio). |
+| `vite.config.ts` | Konfigurace Vite s `base: '/uzemneni-54321/'` pro produkční build na GitHub Pages (a `/` při lokálním dev serveru). |
+| `.github/workflows/deploy.yml` | GitHub Actions workflow pro automatický build (`dist`) a nasazení na GitHub Pages při každém pushi do `main`. |
 | `src/index.css` | Tailwind v4, bezrámečkový liquid glass & dark glassmorphism (2026), animované tekuté sklo na tlačítkách (`.liquid-btn-primary`, `.liquid-btn-glass`, `.oct-liquid-btn`), pomalé barevné svícení tlačítek (`.oct-glow-breath`, `primary-glass-glow`), plynoucí barevné pozadí (`.aurora-blob-*`), bezrámečkový neonový odkaz (`.pipap-dev-neon`), typografie `clamp()`, bezpečná zóna notch (`.safe-shell`). |
 | `src/main.tsx` | Vstupní bod React aplikace. |
 | `src/App.tsx` | Hlavní orchestrátor stavů, synchronizace palety přes `useLayoutEffect`, automatické spuštění hudby po prvním klepnutí, ukázková melodie na konci a klávesové zkratky (`1–5`, šipky, `Escape`). |
@@ -37,3 +40,15 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. K
 - `melodyNoteId` (`GroundingStepConfig['id'] | null`) — aktuálně rozsvícené tlačítko při závěrečné melodii.
 - `ripple` (`RippleSignal | null`) — osmiúhelníková světelná vlna uvnitř mandaly po stisku tlačítka.
 - `glide` (`GlideState | null`) — plovoucí číslo při přechodu kroku.
+
+## Nasazení na GitHub Pages (NEMĚNIT bez důvodu)
+
+Veřejná adresa: **https://314pap.github.io/uzemneni-54321/**
+
+Aby budoucí úpravy a push z AI Studio nerozbily nasazení, dodržuj tyto čtyři pevné zásady:
+
+1. **`vite.config.ts` — `base` pro build:** ponechat `base: command === 'serve' ? '/' : '/uzemneni-54321/'`. Bez prefixu `/uzemneni-54321/` se na GitHub Pages nenačtou JS/CSS soubory a zobrazí se bílá stránka.
+2. **`.github/workflows/deploy.yml` — automatický build a deploy:** neměnit ani nemazat bez důvodu. Workflow při každém pushi do větve `main` spustí `npm install`, `npm run build`, vytvoří `dist/.nojekyll` a nasadí složku `dist` na GitHub Pages. Používá `npm install` (nikoli `npm ci`, protože v repozitáři není `package-lock.json`).
+3. **Cesty k souborům:** nevkládat pevné kořenové cesty `/assets/...` ani `/src/...` — veškeré assety importovat přes ES moduly nebo nechat zpracovat Vite podle `base`.
+4. **Nastavení na GitHubu (jednorázově):** v repozitáři nastavit **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
