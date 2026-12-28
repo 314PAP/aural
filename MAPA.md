@@ -1,23 +1,23 @@
-# MAPA.md — 5-4-3-2-1 Uzemnění
+# MAPA.md — AURAL
 
-Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. Každý zdrojový soubor dodržuje limit maximálně 420 řádků.
+Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **AURAL**. Každý zdrojový soubor dodržuje limit maximálně 420 řádků.
 
 ## Soubory a moduly
 
 | Soubor | Role |
 | --- | --- |
-| `index.html` | HTML kostra (`lang="cs"`, `viewport-fit=cover`), PWA/iOS meta tagy, SVG favicona (`%BASE_URL%favicon.svg`) a PNG `apple-touch-icon.png` (`%BASE_URL%apple-touch-icon.png`). |
-| `public/favicon.svg` | Víceodstínová mandalová favicona bez bílých ploch (safír, tyrkys, ametyst, starozlato). |
-| `public/pwa-192x192.png` | PWA mandala ikona 192×192 (`purpose: any`). |
-| `public/pwa-512x512.png` | PWA mandala ikona 512×512 (`purpose: any`). |
-| `public/pwa-maskable-512x512.png` | Maskable mandala ikona 512×512 s bezpečnou zónou pro ořez na Androidu. |
-| `public/apple-touch-icon.png` | Ikona 180×180 PNG pro iOS Safari (přidání na plochu). |
+| `index.html` | HTML kostra (`lang="cs"`, `viewport-fit=cover`, titulek `AURAL`), PWA/iOS meta tagy, SVG favicona (`%BASE_URL%favicon.svg`) a PNG `apple-touch-icon.png` (`%BASE_URL%apple-touch-icon.png`). |
+| `public/favicon.svg` | Pětibarevná mandalová favicona AURAL bez bílých ploch (azurová, smaragdová, fialová, jantarová, růžová). |
+| `public/pwa-192x192.png` | PWA ikona AURAL s pětibarevnou mandalou 192×192 (`purpose: any`). |
+| `public/pwa-512x512.png` | PWA ikona AURAL s pětibarevnou mandalou 512×512 (`purpose: any`). |
+| `public/pwa-maskable-512x512.png` | Maskable ikona AURAL 512×512 s bezpečnou zónou pro ořez na Androidu. |
+| `public/apple-touch-icon.png` | Ikona AURAL 180×180 PNG pro iOS Safari (přidání na plochu). |
 | `metadata.json` | Název a popis aplikace pro AI Studio. |
 | `README.md` | Návod ke spuštění a bezpečnému nasazení na GitHub Pages (pravidla pro úpravy v AI Studio). |
 | `vite.config.ts` | Konfigurace Vite s `base: '/uzemneni-54321/'` pro produkční build na GitHub Pages (a `/` při lokálním dev serveru) + `vite-plugin-pwa` (manifest, ikony, Workbox offline cache). |
 | `.github/workflows/deploy.yml` | GitHub Actions workflow pro automatický build (`dist`) a nasazení na GitHub Pages při každém pushi do `main`. |
-| `src/index.css` | Tailwind v4, import `src/styles/glassControls.css`, jednolitá souvislá skleněná deska s projekcí barev mandaly a pozadí (`.under-glass-pane`, `.over-glass-glaze`), pomalá rotace posvátné geometrie (`.sacred-orbit-slow`), plynoucí barevné tvary (`.aurora-blob-*`), modální sklo (`.glass-sheet-dialog`), bezrámečkový neonový odkaz (`.pipap-dev-neon`), typografie `clamp()`, bezpečná zóna notch (`.safe-shell`). |
-| `src/styles/glassControls.css` | Skleněné kostky přímo v desce (`.glass-cube-btn`, `.glass-cube-primary`, `.glass-cube-key`) — hranaté se zaoblenými rohy, průhledné, vnitřní barevná záře, neonový okraj, zamačknutí dovnitř a návrat (`glass-cube-rebound`). |
+| `src/index.css` | Tailwind v4, import `src/styles/glassControls.css`, jednolitá souvislá skleněná deska s projekcí barev mandaly a pozadí (`.under-glass-pane`, `.over-glass-glaze`), dvouvrstvá protiběžná rotace posvátné geometrie (`.sacred-orbit-slow`, `.sacred-orbit-counter`), plynoucí barevné tvary (`.aurora-blob-*`), modální sklo (`.glass-sheet-dialog`), bezrámečkový neonový odkaz (`.pipap-dev-neon`), typografie `clamp()`, bezpečná zóna notch (`.safe-shell`). |
+| `src/styles/glassControls.css` | Skleněné kostky přímo v desce (`.glass-cube-btn`, `.glass-cube-primary`, `.glass-cube-key`) — hranaté se zaoblenými rohy, průhledné, vnitřní barevná záře, zkosené lomové hrany, neonový okraj, zamačknutí dovnitř a návrat (`glass-cube-rebound`). |
 | `src/main.tsx` | Vstupní bod React aplikace. |
 | `src/App.tsx` | Hlavní orchestrátor stavů, synchronizace palety přes `useLayoutEffect`, automatické spuštění hudby po prvním klepnutí, ukázková melodie na konci, akce `Ukončit` (`window.close()` + `ExitOverlay`), jednolitá skleněná vrstva `.under-glass-pane` / `.over-glass-glaze` a klávesové zkratky (`1–5`, šipky, `Escape`). |
 | `src/hooks/usePWAInstall.ts` | Hook pro instalaci PWA (`beforeinstallprompt`, `appinstalled`, detekce `standalone` a iOS Safari). |
@@ -26,16 +26,16 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. K
 | `src/data/groundingSteps.ts` | Syté víceodstínové palety bez bílé pro všechny kroky (`MENU_PALETTE`, `COMPLETE_PALETTE`, `GROUNDING_STEPS`), parametry mandaly, pentatonické tóny a texty CS/EN. |
 | `src/utils/groundingLogic.ts` | Čistá logika navigace, interpolace mandaly, plynulý kubický přechod (`computeSmoothBlend`), časování závěrečné melodie (`getCompletionMelodySchedule`), URL parametrů a ukládání jazyka. |
 | `src/utils/groundingLogic.test.ts` | Jednotkové testy čisté logiky včetně `computeSmoothBlend`, palet bez bílé a závěrečné melodie (`node:test`). |
-| `src/utils/ambientFieldRenderer.ts` | Celoplošné světelné projekce, klidné světelné vlny, smítka se stopou a ozvěny šířící se z mandaly po celé ploše obrazovky. |
-| `src/utils/mandalaRenderer.ts` | Sytá víceodstínová mandala s hladkým prolnutím mezi kroky (`drawPetalSet` crossfade), střídáním barev lístků a křišťálovým jádrem bez bílých ploch. |
+| `src/utils/ambientFieldRenderer.ts` | Celoplošné světelné projekce, svatý prstenec světla, klidné světelné vlny, smítka se stopou a ozvěny šířící se z mandaly po celé ploše obrazovky. |
+| `src/utils/mandalaRenderer.ts` | Sytá víceodstínová mandala s hladkým prolnutím mezi kroky (`drawPetalSet` crossfade), vnitřní krystalovou mřížkou a vícevrstvým jádrem bez bílých ploch. |
 | `src/utils/ambientAudio.ts` | Web Audio syntezátor (`CalmAudioEngine` / `calmAudio`) s prostorovým dozvukem, ambientním padem a křišťálovými tóny. |
-| `src/components/SacredGeometryBackdrop.tsx` | Živé barevné tvary a jasně svítící posvátná geometrie s průsečíkovými uzly, jemnou rotací, hvězdným prachem a lomovými oblouky. |
+| `src/components/SacredGeometryBackdrop.tsx` | Živé barevné tvary a dvouvrstvá protiběžná svítící posvátná geometrie s průsečíkovými uzly, hvězdným prachem a lomovými oblouky. |
 | `src/components/MandalaStage.tsx` | Celoplošné plátno za sklem kombinující celoplošné animace okolo mandaly, hladký přechod tvarů a vycentrovanou dotykovou plochu mandaly. |
 | `src/components/NumberAnnouncement.tsx` | Plovoucí číslo v barvě aktuálního kroku, které při přechodu jemně přiletí a odletí. |
-| `src/components/MusicalKeysBar.tsx` | Pět průhledných skleněných kostek se zaoblenými rohy přímo v desce (`.glass-cube-key`), s vnitřním barevným světlem, neonovým okrajem a zamačknutím dovnitř. |
+| `src/components/MusicalKeysBar.tsx` | Pět průhledných skleněných kostek se zaoblenými rohy přímo v desce (`.glass-cube-key`), s vnitřním krystalovým rytím, barevnou září, neonovým okrajem a zamačknutím dovnitř. |
 | `src/components/PWAInstallButton.tsx` | Skleněné tlačítko (kostka) instalace PWA v horní liště bez obalového rámečku (v `standalone` se skryje, na iOS otevře návod). |
 | `src/components/ExitOverlay.tsx` | Klidná skleněná obrazovka se skleněnou kostkou návratu, pokud prohlížeč zablokuje `window.close()`. |
-| `src/components/HeaderBar.tsx` | Bezrámečková horní lišta se značkou `5-4-3-2-1` a skleněnými kostkami pro PWA, hudbu a přepínač `CS / EN`. |
+| `src/components/HeaderBar.tsx` | Bezrámečková horní lišta s pětibarevným logem `AURAL` vlevo nahoře a skleněnými kostkami pro PWA, hudbu a přepínač `CS / EN` vpravo. |
 | `src/components/StepMenuGrid.tsx` | Úvodní obrazovka přímo pod sklem bez rámečků navíc, s pěti hudebními kostkami a kostkami `Začít` / `Ukončit`. |
 | `src/components/StepPracticeView.tsx` | Krok s číslem ve větě, pěti hudebními kostkami a skleněnými kostkami `Zpět` / `Další` / `Dokončit` přímo na skle bez obalového rámečku. |
 | `src/components/CompletionView.tsx` | Závěrečná obrazovka s melodií na hudebních kostkách a skleněnými kostkami `Znovu` / `Ukončit` přímo na desce. |

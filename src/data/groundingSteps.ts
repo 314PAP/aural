@@ -262,7 +262,7 @@ export function getMandalaConfigForState(stateId: MandalaStateId): MandalaConfig
 
 export const UI_COPY: Record<Locale, UiCopy> = {
   cs: {
-    brandTitle: '5-4-3-2-1',
+    brandTitle: 'AURAL',
     menuHeadline: 'Zpomal. Jsi tady.',
     startButton: 'Začít',
     exitButton: 'Ukončit',
@@ -290,7 +290,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     footerLinkAria: 'Otevřít odkaz PIPAP : DEV',
   },
   en: {
-    brandTitle: '5-4-3-2-1',
+    brandTitle: 'AURAL',
     menuHeadline: 'Slow down. Be here.',
     startButton: 'Begin',
     exitButton: 'Exit',

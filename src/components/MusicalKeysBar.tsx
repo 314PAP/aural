@@ -24,13 +24,13 @@ export function MusicalKeysBar({
     <div
       role="group"
       aria-label={groupAriaLabel}
-      className="cube-stage flex items-center justify-center gap-[clamp(0.55rem,2.1vw,1.35rem)] py-[0.2rem]"
+      className="cube-stage flex items-center justify-center gap-[clamp(0.58rem,2.15vw,1.38rem)] py-[0.2rem]"
     >
       {GROUNDING_STEPS.map((step, index) => {
         const isActive = activeStepId === step.id;
         const isPlaying = melodyStepId === step.id;
         const isLit = isActive || isPlaying;
-        const { orbLight, orbCore, accentRgb, accentHex } = step.palette;
+        const { orbLight, orbCore, orbShadow, accentRgb, accentHex } = step.palette;
 
         return (
           <button
@@ -53,39 +53,76 @@ export function MusicalKeysBar({
               } as CSSProperties
             }
           >
-            {/* Vnitřní záře svítící z jádra skleněné kostky */}
+            {/* Vnitřní zářivé jádro svítící hluboko uvnitř skleněné kostky */}
             <span
               aria-hidden="true"
-              className="cube-core-glow pointer-events-none absolute inset-[14%] rounded-[0.45rem]"
+              className="cube-core-glow pointer-events-none absolute inset-[14%] rounded-[0.46rem]"
               style={{
-                background: `radial-gradient(circle at 50% 52%, rgba(${accentRgb}, ${isLit ? 0.86 : 0.6}) 0%, ${orbCore} 38%, transparent 78%)`,
+                background: `radial-gradient(circle at 50% 52%, rgba(${accentRgb}, ${isLit ? 0.92 : 0.68}) 0%, ${orbCore} 40%, ${orbShadow}44 68%, transparent 84%)`,
                 animationDelay: `${index * -1.2}s`,
               }}
             />
 
-            {/* Vnitřní skosená hrana kostky pro hloubku lomu světla */}
-            <span
+            {/* Jemná krystalická posvátná geometrie vyrytá uvnitř skleněné kostky */}
+            <svg
+              viewBox="0 0 64 64"
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[11%] rounded-[0.48rem]"
-              style={{
-                border: `1px solid rgba(${accentRgb}, ${isLit ? 0.56 : 0.3})`,
-                boxShadow: `inset 0 1px 0 ${orbLight}44`,
-              }}
-            />
+              className="pointer-events-none absolute inset-[10%] w-[80%] h-[80%] opacity-85"
+            >
+              <rect
+                x="11"
+                y="11"
+                width="42"
+                height="42"
+                rx="9"
+                fill="none"
+                stroke={orbLight}
+                strokeOpacity={isLit ? '0.62' : '0.32'}
+                strokeWidth="1.05"
+              />
+              <rect
+                x="19"
+                y="19"
+                width="26"
+                height="26"
+                rx="5"
+                transform="rotate(45 32 32)"
+                fill="none"
+                stroke={accentHex}
+                strokeOpacity={isLit ? '0.72' : '0.42'}
+                strokeWidth="0.95"
+              />
+              <circle
+                cx="32"
+                cy="32"
+                r="7.5"
+                fill="none"
+                stroke={orbLight}
+                strokeOpacity={isLit ? '0.76' : '0.44'}
+                strokeWidth="0.95"
+              />
+              <circle
+                cx="32"
+                cy="32"
+                r={isLit ? '3.4' : '2.4'}
+                fill={orbLight}
+                fillOpacity={isLit ? '0.9' : '0.58'}
+              />
+            </svg>
 
-            {/* Horní a spodní optický odlesk hrany skleněné kostky (bez bílé) */}
+            {/* Horní skleněný lom a spodní kaustická záře kostky (bez bílé) */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-[9%] left-[14%] right-[14%] h-[20%] rounded-[0.35rem]"
+              className="pointer-events-none absolute top-[8%] left-[12%] right-[12%] h-[22%] rounded-[0.38rem]"
               style={{
-                background: `linear-gradient(180deg, ${orbLight}66 0%, transparent 100%)`,
+                background: `linear-gradient(180deg, ${orbLight}75 0%, transparent 100%)`,
               }}
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-[10%] left-[18%] right-[18%] h-[16%] rounded-[0.35rem]"
+              className="pointer-events-none absolute bottom-[9%] left-[16%] right-[16%] h-[18%] rounded-[0.38rem]"
               style={{
-                background: `radial-gradient(ellipse at 50% 80%, ${orbLight}${isLit ? '99' : '66'} 0%, transparent 78%)`,
+                background: `radial-gradient(ellipse at 50% 80%, ${orbLight}${isLit ? 'ad' : '72'} 0%, transparent 78%)`,
               }}
             />
           </button>

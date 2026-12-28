@@ -1,4 +1,5 @@
 import { Volume2, VolumeX } from 'lucide-react';
+import { GROUNDING_STEPS } from '../data/groundingSteps';
 import type { Locale, UiCopy } from '../data/groundingTypes';
 import { usePressPulse } from '../hooks/usePressPulse';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -21,6 +22,7 @@ export function HeaderBar({
   onGoHome,
 }: HeaderBarProps) {
   const { pressedKey, triggerPress } = usePressPulse(280);
+  const letters = Array.from(copy.brandTitle);
 
   return (
     <header className="w-full max-w-[min(100%,72rem)] mx-auto flex items-center justify-between gap-3">
@@ -31,13 +33,26 @@ export function HeaderBar({
           triggerPress('brand');
           onGoHome();
         }}
-        className="type-brand font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent)] transition-all duration-200 active:translate-y-[2px] active:scale-[0.96] px-[0.15em] py-[0.25em] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
-        style={{ textShadow: '0 0 18px rgba(var(--theme-accent-rgb), 0.48)' }}
+        aria-label={copy.brandTitle}
+        className="type-brand font-bold tracking-[0.22em] transition-transform duration-150 active:translate-y-[2px] active:scale-[0.96] px-[0.15em] py-[0.25em] whitespace-nowrap shrink-0 cursor-pointer bg-transparent border-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
       >
-        {copy.brandTitle}
+        {letters.map((char, index) => {
+          const palette = GROUNDING_STEPS[index % GROUNDING_STEPS.length].palette;
+          return (
+            <span
+              key={`${char}-${index}`}
+              style={{
+                color: palette.orbLight,
+                textShadow: `0 0 14px rgba(${palette.accentRgb}, 0.68)`,
+              }}
+            >
+              {char}
+            </span>
+          );
+        })}
       </button>
 
-      <div className="flex items-center gap-[0.45rem] shrink-0">
+      <div className="flex items-center gap-[0.48rem] shrink-0">
         <PWAInstallButton copy={copy} />
 
         <button
@@ -49,10 +64,10 @@ export function HeaderBar({
             triggerPress('music');
             onToggleMusic();
           }}
-          className="glass-cube-btn type-meta inline-flex items-center justify-center gap-[0.42em] px-[0.78em] py-[0.44em] min-h-[2.5rem] min-w-[2.5rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+          className="glass-cube-btn type-meta inline-flex items-center justify-center gap-[0.42em] px-[0.82em] py-[0.46em] min-h-[2.55rem] min-w-[2.55rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
           style={{
             color: musicEnabled ? 'var(--theme-text)' : 'var(--theme-text-soft)',
-            opacity: musicEnabled ? 1 : 0.86,
+            opacity: musicEnabled ? 1 : 0.88,
           }}
         >
           {musicEnabled ? (
@@ -68,7 +83,7 @@ export function HeaderBar({
         <div
           role="group"
           aria-label={copy.langSwitchAria}
-          className="inline-flex items-center gap-[0.35rem] shrink-0"
+          className="inline-flex items-center gap-[0.38rem] shrink-0"
         >
           {(['cs', 'en'] as const).map((lang) => {
             const active = locale === lang;
@@ -82,10 +97,10 @@ export function HeaderBar({
                   triggerPress(`lang-${lang}`);
                   onSelectLocale(lang);
                 }}
-                className={`${active ? 'glass-cube-primary' : 'glass-cube-btn'} relative z-10 type-meta font-semibold uppercase inline-flex items-center justify-center px-[0.68em] py-[0.38em] min-h-[2.5rem] min-w-[2.55rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]`}
+                className={`${active ? 'glass-cube-primary' : 'glass-cube-btn'} relative z-10 type-meta font-semibold uppercase inline-flex items-center justify-center px-[0.72em] py-[0.4em] min-h-[2.55rem] min-w-[2.6rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]`}
                 style={{
                   color: active ? 'var(--theme-text)' : 'var(--theme-text-soft)',
-                  opacity: active ? 1 : 0.84,
+                  opacity: active ? 1 : 0.86,
                 }}
               >
                 <span className="relative z-10">{lang.toUpperCase()}</span>

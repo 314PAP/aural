@@ -1,78 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <radialGradient id="fav-bg" cx="50%" cy="46%" r="58%">
-      <stop offset="0%" stop-color="#0b2d47" />
-      <stop offset="56%" stop-color="#061428" />
-      <stop offset="100%" stop-color="#030712" />
+    <radialGradient id="aural-bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#0b2840" />
+      <stop offset="56%" stop-color="#051122" />
+      <stop offset="100%" stop-color="#02060f" />
     </radialGradient>
-    <radialGradient id="fav-halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#1e76ad" stop-opacity="0.56" />
-      <stop offset="48%" stop-color="#154778" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#061428" stop-opacity="0" />
+    <radialGradient id="aural-halo" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#7444d6" stop-opacity="0.42" />
+      <stop offset="48%" stop-color="#1490b8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#040d1a" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="fav-outer" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2cb6d9" stop-opacity="0.88" />
-      <stop offset="52%" stop-color="#1966a8" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#3c348c" stop-opacity="0.48" />
+    <linearGradient id="aural-spectrum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#33c9e8" />
+      <stop offset="25%" stop-color="#35d198" />
+      <stop offset="50%" stop-color="#a378f5" />
+      <stop offset="75%" stop-color="#e39f44" />
+      <stop offset="100%" stop-color="#e06e96" />
     </linearGradient>
-    <linearGradient id="fav-mid" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38d0a8" stop-opacity="0.82" />
-      <stop offset="55%" stop-color="#1c8ec2" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#243a7d" stop-opacity="0.45" />
-    </linearGradient>
-    <linearGradient id="fav-inner" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#d49e46" stop-opacity="0.88" />
-      <stop offset="58%" stop-color="#8b62c9" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#1b5c8f" stop-opacity="0.4" />
-    </linearGradient>
-    <radialGradient id="fav-core" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#dfb05c" stop-opacity="0.92" />
-      <stop offset="45%" stop-color="#38a6d4" stop-opacity="0.76" />
-      <stop offset="100%" stop-color="#154778" stop-opacity="0" />
+    <radialGradient id="aural-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c76e" stop-opacity="0.94" />
+      <stop offset="48%" stop-color="#a378f5" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#1490b8" stop-opacity="0" />
     </radialGradient>
   </defs>
 
-  <rect width="128" height="128" rx="30" fill="url(#fav-bg)" />
-  <circle cx="64" cy="64" r="56" fill="url(#fav-halo)" />
+  <rect width="128" height="128" rx="30" fill="url(#aural-bg)" />
+  <circle cx="64" cy="64" r="56" fill="url(#aural-halo)" />
 
-  <!-- Vnější safírovo-azurová vrstva -->
-  <g transform="translate(64 64)" fill="url(#fav-outer)" stroke="#5cbbe0" stroke-opacity="0.65" stroke-width="1.2">
-    <path d="M0,-49 C12,-31 12,-14 0,0 C-12,-14 -12,-31 0,-49 Z" transform="rotate(22.5)" />
-    <path d="M0,-49 C12,-31 12,-14 0,0 C-12,-14 -12,-31 0,-49 Z" transform="rotate(67.5)" />
-    <path d="M0,-49 C12,-31 12,-14 0,0 C-12,-14 -12,-31 0,-49 Z" transform="rotate(112.5)" />
-    <path d="M0,-49 C12,-31 12,-14 0,0 C-12,-14 -12,-31 0,-49 Z" transform="rotate(157.5)" />
-    <path d="M0,-49 C12,-31 12,-14 0,0 C-12,-14 -12,-31 0,-49 Z" transform="rotate(202.5)" />
-    <path d="M0,-49 C12,-31 12,-14 0,0 C-12,-14 -12,-31 0,-49 Z" transform="rotate(247.5)" />
-    <path d="M0,-49 C12,-31 12,-14 0,0 C-12,-14 -12,-31 0,-49 Z" transform="rotate(292.5)" />
-    <path d="M0,-49 C12,-31 12,-14 0,0 C-12,-14 -12,-31 0,-49 Z" transform="rotate(337.5)" />
+  <!-- Vnější desetilistá aura v pěti barvách AURAL -->
+  <g transform="translate(64 64)" stroke-opacity="0.82" stroke-width="1.2">
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(0)" fill="#33c9e8" fill-opacity="0.46" stroke="#7cd2eb" />
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(36)" fill="#35d198" fill-opacity="0.46" stroke="#80e0bc" />
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(72)" fill="#a378f5" fill-opacity="0.46" stroke="#c2a6f7" />
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(108)" fill="#e39f44" fill-opacity="0.46" stroke="#ebbd78" />
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(144)" fill="#e06e96" fill-opacity="0.46" stroke="#eb9bb5" />
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(180)" fill="#33c9e8" fill-opacity="0.46" stroke="#7cd2eb" />
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(216)" fill="#35d198" fill-opacity="0.46" stroke="#80e0bc" />
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(252)" fill="#a378f5" fill-opacity="0.46" stroke="#c2a6f7" />
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(288)" fill="#e39f44" fill-opacity="0.46" stroke="#ebbd78" />
+    <path d="M0,-51 C12,-33 12,-14 0,0 C-12,-14 -12,-33 0,-51 Z" transform="rotate(324)" fill="#e06e96" fill-opacity="0.46" stroke="#eb9bb5" />
   </g>
 
-  <!-- Střední tyrkysovo-modrá vrstva -->
-  <g transform="translate(64 64)" fill="url(#fav-mid)" stroke="#48c2d9" stroke-opacity="0.72" stroke-width="1.2">
-    <path d="M0,-44 C11,-27 11,-11 0,0 C-11,-11 -11,-27 0,-44 Z" transform="rotate(0)" />
-    <path d="M0,-44 C11,-27 11,-11 0,0 C-11,-11 -11,-27 0,-44 Z" transform="rotate(45)" />
-    <path d="M0,-44 C11,-27 11,-11 0,0 C-11,-11 -11,-27 0,-44 Z" transform="rotate(90)" />
-    <path d="M0,-44 C11,-27 11,-11 0,0 C-11,-11 -11,-27 0,-44 Z" transform="rotate(135)" />
-    <path d="M0,-44 C11,-27 11,-11 0,0 C-11,-11 -11,-27 0,-44 Z" transform="rotate(180)" />
-    <path d="M0,-44 C11,-27 11,-11 0,0 C-11,-11 -11,-27 0,-44 Z" transform="rotate(225)" />
-    <path d="M0,-44 C11,-27 11,-11 0,0 C-11,-11 -11,-27 0,-44 Z" transform="rotate(270)" />
-    <path d="M0,-44 C11,-27 11,-11 0,0 C-11,-11 -11,-27 0,-44 Z" transform="rotate(315)" />
+  <!-- Vnitřní pěticípá záře a spektrální okraj -->
+  <g transform="translate(64 64)" fill="url(#aural-spectrum)" fill-opacity="0.34" stroke="url(#aural-spectrum)" stroke-width="1.35">
+    <path d="M0,-33 C9,-20 9,-8 0,0 C-9,-8 -9,-20 0,-33 Z" transform="rotate(18)" />
+    <path d="M0,-33 C9,-20 9,-8 0,0 C-9,-8 -9,-20 0,-33 Z" transform="rotate(90)" />
+    <path d="M0,-33 C9,-20 9,-8 0,0 C-9,-8 -9,-20 0,-33 Z" transform="rotate(162)" />
+    <path d="M0,-33 C9,-20 9,-8 0,0 C-9,-8 -9,-20 0,-33 Z" transform="rotate(234)" />
+    <path d="M0,-33 C9,-20 9,-8 0,0 C-9,-8 -9,-20 0,-33 Z" transform="rotate(306)" />
   </g>
 
-  <!-- Vnitřní ametystovo-zlatá růžice -->
-  <g transform="translate(64 64)" fill="url(#fav-inner)" stroke="#c7a05e" stroke-opacity="0.78" stroke-width="1">
-    <path d="M0,-26 C7,-16 7,-7 0,0 C-7,-7 -7,-16 0,-26 Z" transform="rotate(22.5)" />
-    <path d="M0,-26 C7,-16 7,-7 0,0 C-7,-7 -7,-16 0,-26 Z" transform="rotate(67.5)" />
-    <path d="M0,-26 C7,-16 7,-7 0,0 C-7,-7 -7,-16 0,-26 Z" transform="rotate(112.5)" />
-    <path d="M0,-26 C7,-16 7,-7 0,0 C-7,-7 -7,-16 0,-26 Z" transform="rotate(157.5)" />
-    <path d="M0,-26 C7,-16 7,-7 0,0 C-7,-7 -7,-16 0,-26 Z" transform="rotate(202.5)" />
-    <path d="M0,-26 C7,-16 7,-7 0,0 C-7,-7 -7,-16 0,-26 Z" transform="rotate(247.5)" />
-    <path d="M0,-26 C7,-16 7,-7 0,0 C-7,-7 -7,-16 0,-26 Z" transform="rotate(292.5)" />
-    <path d="M0,-26 C7,-16 7,-7 0,0 C-7,-7 -7,-16 0,-26 Z" transform="rotate(337.5)" />
-  </g>
-
-  <!-- Zářivé mnohobarevné jádro bez bílé plochy -->
-  <circle cx="64" cy="64" r="14" fill="url(#fav-core)" />
-  <circle cx="64" cy="64" r="7.5" fill="#1e82b5" fill-opacity="0.9" stroke="#7dd4eb" stroke-opacity="0.65" stroke-width="1" />
-  <circle cx="64" cy="64" r="3.8" fill="#d9a84e" fill-opacity="0.95" />
+  <!-- Centrální krystalické jádro AURAL (bez bílé plochy) -->
+  <circle cx="64" cy="64" r="14" fill="url(#aural-core)" />
+  <circle cx="64" cy="64" r="7.5" fill="#186da3" fill-opacity="0.92" stroke="#7cd2eb" stroke-opacity="0.72" stroke-width="1" />
+  <circle cx="64" cy="64" r="3.6" fill="#ebbd78" fill-opacity="0.96" />
 </svg>

@@ -86,7 +86,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = `${copy.brandTitle} · ${locale === 'cs' ? 'Uzemnění' : 'Grounding'}`;
+    document.title = copy.brandTitle;
   }, [locale, copy.brandTitle]);
 
   useEffect(() => {

@@ -24,10 +24,10 @@ export default defineConfig(({command}) => {
         ],
         manifest: {
           id: basePath,
-          name: '5-4-3-2-1 Uzemnění · Pipap',
-          short_name: 'Uzemnění',
+          name: 'AURAL',
+          short_name: 'AURAL',
           description:
-            'Klidná relaxační webová aplikace pro techniku uzemnění 5-4-3-2-1 proti úzkosti v češtině i angličtině.',
+            'AURAL — klidná relaxační webová aplikace pro ztišení mysli a smyslů v češtině i angličtině.',
           lang: 'cs',
           theme_color: '#041320',
           background_color: '#02060f',

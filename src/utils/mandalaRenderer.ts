@@ -285,12 +285,34 @@ export function drawMandalaFrame(
   ctx.fill();
   ctx.restore();
 
+  // Posvátná krystalová mřížka spojující vnitřní okvětí
+  const ringR = Math.max(24, mandalaSize * 0.195);
+  const latticePoints = Math.max(6, Math.round(toConfig.petals));
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.strokeStyle = fieldRgba(blendRgb(primary, light, 0.25), 0.24);
+  ctx.lineWidth = Math.max(0.85, mandalaSize * 0.0024);
+  ctx.beginPath();
+  ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = fieldRgba(alt, 0.2);
+  ctx.beginPath();
+  for (let i = 0; i < latticePoints; i += 1) {
+    const a1 = rotationSecondary * 0.5 + (i * Math.PI * 2) / latticePoints;
+    const a2 = rotationSecondary * 0.5 + (((i + 2) % latticePoints) * Math.PI * 2) / latticePoints;
+    ctx.moveTo(cx + Math.cos(a1) * ringR, cy + Math.sin(a1) * ringR);
+    ctx.lineTo(cx + Math.cos(a2) * ringR, cy + Math.sin(a2) * ringR);
+  }
+  ctx.stroke();
+  ctx.restore();
+
   // Syté vícevrstvé křišťálové jádro mandaly (bez bílé)
-  const coreRadius = Math.max(15, mandalaSize * 0.085);
+  const coreRadius = Math.max(15, mandalaSize * 0.088);
   const coreOuter = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreRadius);
-  coreOuter.addColorStop(0, fieldRgba(alt, 0.92));
-  coreOuter.addColorStop(0.36, fieldRgba(primary, 0.78));
-  coreOuter.addColorStop(0.72, fieldRgba(secondary, 0.42));
+  coreOuter.addColorStop(0, fieldRgba(alt, 0.94));
+  coreOuter.addColorStop(0.36, fieldRgba(primary, 0.8));
+  coreOuter.addColorStop(0.72, fieldRgba(secondary, 0.44));
   coreOuter.addColorStop(1, fieldRgba(deep, 0));
   ctx.fillStyle = coreOuter;
   ctx.beginPath();

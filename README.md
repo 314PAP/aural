@@ -1,6 +1,6 @@
-# 5-4-3-2-1 Uzemnění
+# AURAL
 
-Klidná relaxační webová aplikace pro dechovou a smyslovou techniku uzemnění **5-4-3-2-1** v češtině a angličtině (`CS / EN`). Využívá bezrámečkový styl dark liquid glass, světelnou mandalu nad posvátnou geometrií a jemné ambientní tóny přes Web Audio.
+Klidná relaxační webová aplikace **AURAL** pro ztišení mysli a smyslů v češtině a angličtině (`CS / EN`). Využívá jednotnou skleněnou desku, průhledné skleněné kostky s neonovým okrajem, světelnou mandalu nad dvouvrstvou posvátnou geometrií a jemné ambientní tóny přes Web Audio.
 
 - **Produkční adresa (GitHub Pages):** https://314pap.github.io/uzemneni-54321/
 - **Mapa souborů a proměnných:** [`MAPA.md`](./MAPA.md)

@@ -109,9 +109,20 @@ export function SacredGeometryBackdrop() {
         {/* Barva aktivního kroku promítající se do celé plochy skleněné desky */}
         <rect x="0" y="0" width="1200" height="900" fill="url(#step-aura-tint)" />
 
+        {/* Hluboká protiběžná vrstva posvátné geometrie pro prostorovou hloubku za sklem */}
+        <g className="sacred-orbit-counter" style={{ transformOrigin: '600px 450px' }}>
+          <g fill="none" stroke="currentColor" strokeWidth="0.95" opacity="0.28">
+            <circle cx="600" cy="450" r="340" strokeDasharray="4 10" />
+            <circle cx="600" cy="450" r="475" strokeOpacity="0.6" />
+            <polygon points={polygonPoints(520, 12, 0)} strokeOpacity="0.54" />
+            <polygon points={polygonPoints(390, 12, Math.PI / 12)} strokeOpacity="0.46" />
+            <polygon points={polygonPoints(215, 4, Math.PI / 4)} strokeOpacity="0.5" />
+          </g>
+        </g>
+
         {/* Svítící posvátná geometrie — měkká světelná záře pod ostrou světelnou linií */}
         <g className="sacred-orbit-slow" style={{ transformOrigin: '600px 450px' }}>
-          <g fill="none" stroke="currentColor" strokeWidth="4.2" opacity="0.14">
+          <g fill="none" stroke="currentColor" strokeWidth="5.2" opacity="0.16">
             <circle cx="600" cy="450" r="145" />
             <circle cx="600" cy="450" r="270" />
             <circle cx="600" cy="450" r="405" />
@@ -123,43 +134,44 @@ export function SacredGeometryBackdrop() {
             <polygon points={polygonPoints(270, 3, Math.PI / 2)} />
           </g>
 
-          <g fill="none" stroke="currentColor" strokeWidth="1.15" opacity="0.52">
+          <g fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.58">
+            <circle cx="600" cy="450" r="95" strokeOpacity="0.44" />
             <circle cx="600" cy="450" r="145" />
-            <circle cx="600" cy="450" r="270" strokeOpacity="0.88" />
-            <circle cx="600" cy="450" r="405" strokeOpacity="0.66" />
-            <circle cx="600" cy="450" r="535" strokeOpacity="0.44" strokeDasharray="8 12" />
+            <circle cx="600" cy="450" r="270" strokeOpacity="0.9" />
+            <circle cx="600" cy="450" r="405" strokeOpacity="0.68" />
+            <circle cx="600" cy="450" r="535" strokeOpacity="0.46" strokeDasharray="8 12" />
 
             {innerCircles.map((c) => (
-              <circle key={c.key} cx={c.cx} cy={c.cy} r="145" strokeOpacity="0.7" />
+              <circle key={c.key} cx={c.cx} cy={c.cy} r="145" strokeOpacity="0.72" />
             ))}
             {outerCircles.map((c) => (
-              <circle key={c.key} cx={c.cx} cy={c.cy} r="175" strokeOpacity="0.4" />
+              <circle key={c.key} cx={c.cx} cy={c.cy} r="175" strokeOpacity="0.44" />
             ))}
 
-            <polygon points={polygonPoints(330, 8, Math.PI / 8)} strokeOpacity="0.66" />
-            <polygon points={polygonPoints(460, 8, Math.PI / 8)} strokeOpacity="0.42" />
-            <polygon points={polygonPoints(270, 6, 0)} strokeOpacity="0.58" />
-            <polygon points={polygonPoints(270, 6, Math.PI / 6)} strokeOpacity="0.4" />
-            <polygon points={polygonPoints(270, 3, -Math.PI / 2)} strokeOpacity="0.48" />
-            <polygon points={polygonPoints(270, 3, Math.PI / 2)} strokeOpacity="0.48" />
+            <polygon points={polygonPoints(330, 8, Math.PI / 8)} strokeOpacity="0.7" />
+            <polygon points={polygonPoints(460, 8, Math.PI / 8)} strokeOpacity="0.46" />
+            <polygon points={polygonPoints(270, 6, 0)} strokeOpacity="0.62" />
+            <polygon points={polygonPoints(270, 6, Math.PI / 6)} strokeOpacity="0.44" />
+            <polygon points={polygonPoints(270, 3, -Math.PI / 2)} strokeOpacity="0.52" />
+            <polygon points={polygonPoints(270, 3, Math.PI / 2)} strokeOpacity="0.52" />
 
-            <line x1="600" y1="0" x2="600" y2="900" strokeOpacity="0.24" />
-            <line x1="0" y1="450" x2="1200" y2="450" strokeOpacity="0.24" />
-            <line x1="150" y1="0" x2="1050" y2="900" strokeOpacity="0.2" />
-            <line x1="1050" y1="0" x2="150" y2="900" strokeOpacity="0.2" />
+            <line x1="600" y1="0" x2="600" y2="900" strokeOpacity="0.26" />
+            <line x1="0" y1="450" x2="1200" y2="450" strokeOpacity="0.26" />
+            <line x1="150" y1="0" x2="1050" y2="900" strokeOpacity="0.22" />
+            <line x1="1050" y1="0" x2="150" y2="900" strokeOpacity="0.22" />
           </g>
 
           {/* Světelné uzly v průsečících posvátné geometrie */}
           {innerCircles.map((c) => (
             <g key={`node-in-${c.key}`}>
-              <circle cx={c.cx} cy={c.cy} r="14" fill="url(#node-halo-grad)" />
-              <circle cx={c.cx} cy={c.cy} r="2.6" fill="currentColor" opacity="0.72" />
+              <circle cx={c.cx} cy={c.cy} r="18" fill="url(#node-halo-grad)" />
+              <circle cx={c.cx} cy={c.cy} r="2.8" fill="currentColor" opacity="0.78" />
             </g>
           ))}
           {outerCircles.map((c) => (
             <g key={`node-out-${c.key}`}>
-              <circle cx={c.cx} cy={c.cy} r="9" fill="url(#node-halo-grad)" opacity="0.68" />
-              <circle cx={c.cx} cy={c.cy} r="1.9" fill="currentColor" opacity="0.48" />
+              <circle cx={c.cx} cy={c.cy} r="11" fill="url(#node-halo-grad)" opacity="0.72" />
+              <circle cx={c.cx} cy={c.cy} r="2" fill="currentColor" opacity="0.52" />
             </g>
           ))}
         </g>

@@ -51,30 +51,49 @@ export function drawAmbientFieldFrame(
   ctx.globalCompositeOperation = 'screen';
 
   // Široká projekce barev mandaly do skleněné desky po celé ploše
-  const projection = ctx.createRadialGradient(cx, cy, mandalaOuterR * 0.25, cx, cy, fullR);
-  projection.addColorStop(0, fieldRgba(secondary, 0.14));
-  projection.addColorStop(0.35, fieldRgba(primary, 0.08));
-  projection.addColorStop(0.68, fieldRgba(alt, 0.045));
+  const projection = ctx.createRadialGradient(cx, cy, mandalaOuterR * 0.2, cx, cy, fullR);
+  projection.addColorStop(0, fieldRgba(secondary, 0.18));
+  projection.addColorStop(0.32, fieldRgba(primary, 0.1));
+  projection.addColorStop(0.65, fieldRgba(alt, 0.055));
   projection.addColorStop(1, fieldRgba(deep, 0));
   ctx.fillStyle = projection;
   ctx.fillRect(0, 0, width, height);
 
-  // Dvě pomalu plynoucí světelné vlny kolem mandaly do celého prostoru
-  for (let w = 0; w < 2; w += 1) {
-    const baseAngle = elapsedSeconds * (w === 0 ? 0.055 : -0.042) + w * Math.PI;
-    const sweepR = mandalaOuterR * (1.42 + w * 0.52);
-    const sweepTint = w === 0 ? primary : alt;
+  // Jemný prstenec posvátného světla obepínající střed mandaly pod sklem
+  const sacredHalo = ctx.createRadialGradient(
+    cx,
+    cy,
+    mandalaOuterR * 0.72,
+    cx,
+    cy,
+    mandalaOuterR * 1.38,
+  );
+  sacredHalo.addColorStop(0, fieldRgba(deep, 0));
+  sacredHalo.addColorStop(0.45, fieldRgba(primary, 0.12));
+  sacredHalo.addColorStop(0.75, fieldRgba(alt, 0.06));
+  sacredHalo.addColorStop(1, fieldRgba(deep, 0));
+  ctx.fillStyle = sacredHalo;
+  ctx.beginPath();
+  ctx.arc(cx, cy, mandalaOuterR * 1.38, 0, Math.PI * 2);
+  ctx.fill();
 
-    ctx.strokeStyle = fieldRgba(sweepTint, 0.16);
-    ctx.lineWidth = Math.max(1.1, fullR * 0.0022);
+  // Tři pomalu plynoucí světelné vlny kolem mandaly do celého prostoru
+  for (let w = 0; w < 3; w += 1) {
+    const dir = w % 2 === 0 ? 1 : -1;
+    const baseAngle = elapsedSeconds * dir * (0.04 + w * 0.014) + w * 2.1;
+    const sweepR = mandalaOuterR * (1.26 + w * 0.48);
+    const sweepTint = w === 0 ? primary : w === 1 ? alt : secondary;
+
+    ctx.strokeStyle = fieldRgba(sweepTint, 0.19 - w * 0.03);
+    ctx.lineWidth = Math.max(1.15, fullR * 0.0023);
     ctx.beginPath();
-    ctx.arc(cx, cy, sweepR, baseAngle, baseAngle + Math.PI * 0.72);
+    ctx.arc(cx, cy, sweepR, baseAngle, baseAngle + Math.PI * 0.74);
     ctx.stroke();
 
-    ctx.strokeStyle = fieldRgba(light, 0.09);
+    ctx.strokeStyle = fieldRgba(light, 0.11);
     ctx.lineWidth = Math.max(0.8, fullR * 0.0014);
     ctx.beginPath();
-    ctx.arc(cx, cy, sweepR * 1.18, baseAngle + 1.2, baseAngle + 1.95);
+    ctx.arc(cx, cy, sweepR * 1.15, baseAngle + 1.25, baseAngle + 2.02);
     ctx.stroke();
   }
 
