@@ -169,6 +169,12 @@ export function MusicalKeysBar({
                   fill={orbLight}
                   fillOpacity={isLit ? '0.88' : '0.58'}
                 />
+                {/* Jemný spodní protiodlesk čočky */}
+                <path
+                  d="M 28 76 C 44 88, 66 86, 80 70 C 66 78, 46 80, 28 76 Z"
+                  fill={orbLight}
+                  fillOpacity={isLit ? '0.42' : '0.2'}
+                />
               </g>
             </svg>
           </button>

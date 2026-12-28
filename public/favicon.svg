@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="fav-bg" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#0b3648" />
+      <stop offset="68%" stop-color="#041521" />
+      <stop offset="100%" stop-color="#02060d" />
+    </radialGradient>
+    <radialGradient id="fav-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a8f5ff" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#3ce6ff" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#3ce6ff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="fav-petal-a" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bdf6ff" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#3ce6ff" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#198eb8" stop-opacity="0.22" />
+    </linearGradient>
+    <linearGradient id="fav-petal-b" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe4ad" stop-opacity="0.88" />
+      <stop offset="55%" stop-color="#b28cff" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#3ce6ff" stop-opacity="0.18" />
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="url(#fav-bg)" />
+  <circle cx="32" cy="32" r="28" fill="url(#fav-halo)" />
+
+  <!-- Zadní vrstva světelných okvětních lístků -->
+  <g transform="translate(32 32)" fill="url(#fav-petal-b)" stroke="#dcd0ff" stroke-opacity="0.65" stroke-width="0.9">
+    <path d="M0,-24 C6,-15 6,-7 0,0 C-6,-7 -6,-15 0,-24 Z" transform="rotate(22.5)" />
+    <path d="M0,-24 C6,-15 6,-7 0,0 C-6,-7 -6,-15 0,-24 Z" transform="rotate(67.5)" />
+    <path d="M0,-24 C6,-15 6,-7 0,0 C-6,-7 -6,-15 0,-24 Z" transform="rotate(112.5)" />
+    <path d="M0,-24 C6,-15 6,-7 0,0 C-6,-7 -6,-15 0,-24 Z" transform="rotate(157.5)" />
+    <path d="M0,-24 C6,-15 6,-7 0,0 C-6,-7 -6,-15 0,-24 Z" transform="rotate(202.5)" />
+    <path d="M0,-24 C6,-15 6,-7 0,0 C-6,-7 -6,-15 0,-24 Z" transform="rotate(247.5)" />
+    <path d="M0,-24 C6,-15 6,-7 0,0 C-6,-7 -6,-15 0,-24 Z" transform="rotate(292.5)" />
+    <path d="M0,-24 C6,-15 6,-7 0,0 C-6,-7 -6,-15 0,-24 Z" transform="rotate(337.5)" />
+  </g>
+
+  <!-- Hlavní křišťálová růžice -->
+  <g transform="translate(32 32)" fill="url(#fav-petal-a)" stroke="#a8f5ff" stroke-opacity="0.88" stroke-width="0.95">
+    <path d="M0,-25 C6,-15 6,-6 0,0 C-6,-6 -6,-15 0,-25 Z" transform="rotate(0)" />
+    <path d="M0,-25 C6,-15 6,-6 0,0 C-6,-6 -6,-15 0,-25 Z" transform="rotate(45)" />
+    <path d="M0,-25 C6,-15 6,-6 0,0 C-6,-6 -6,-15 0,-25 Z" transform="rotate(90)" />
+    <path d="M0,-25 C6,-15 6,-6 0,0 C-6,-6 -6,-15 0,-25 Z" transform="rotate(135)" />
+    <path d="M0,-25 C6,-15 6,-6 0,0 C-6,-6 -6,-15 0,-25 Z" transform="rotate(180)" />
+    <path d="M0,-25 C6,-15 6,-6 0,0 C-6,-6 -6,-15 0,-25 Z" transform="rotate(225)" />
+    <path d="M0,-25 C6,-15 6,-6 0,0 C-6,-6 -6,-15 0,-25 Z" transform="rotate(270)" />
+    <path d="M0,-25 C6,-15 6,-6 0,0 C-6,-6 -6,-15 0,-25 Z" transform="rotate(315)" />
+  </g>
+
+  <!-- Zářivé jádro a jemné body světla -->
+  <circle cx="32" cy="32" r="5.2" fill="#bdf6ff" fill-opacity="0.92" />
+  <circle cx="32" cy="32" r="2.6" fill="#ffe6b0" fill-opacity="0.95" />
+</svg>

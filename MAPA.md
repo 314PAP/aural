@@ -6,7 +6,8 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. K
 
 | Soubor | Role |
 | --- | --- |
-| `index.html` | HTML kostra (`lang="cs"`, `viewport-fit=cover`), načtení fontů `Plus Jakarta Sans` a `Manrope`. |
+| `index.html` | HTML kostra (`lang="cs"`, `viewport-fit=cover`), odkaz na SVG faviconu přes `%BASE_URL%favicon.svg`, načtení fontů `Plus Jakarta Sans` a `Manrope`. |
+| `public/favicon.svg` | Světelná mandalová favicona ve vrstvách (křišťálové okvětní lístky a zářivé jádro). |
 | `metadata.json` | Název a popis aplikace pro AI Studio. |
 | `README.md` | Návod ke spuštění a bezpečnému nasazení na GitHub Pages (pravidla pro úpravy v AI Studio). |
 | `vite.config.ts` | Konfigurace Vite s `base: '/uzemneni-54321/'` pro produkční build na GitHub Pages (a `/` při lokálním dev serveru). |
@@ -18,12 +19,12 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. K
 | `src/data/groundingSteps.ts` | Palety (`MENU_PALETTE`, `COMPLETE_PALETTE`, `GROUNDING_STEPS`), parametry mandaly, pentatonické tóny a věty s číslem přímo v textu. |
 | `src/utils/groundingLogic.ts` | Čistá logika navigace, interpolace mandaly, časování závěrečné melodie (`getCompletionMelodySchedule`), URL parametrů a ukládání jazyka. |
 | `src/utils/groundingLogic.test.ts` | Jednotkové testy čisté logiky včetně závěrečné melodie (`node:test`). |
-| `src/utils/mandalaRenderer.ts` | Světelná mandala na Canvas 2D bez kruhového pozadí a bez vnitřní geometrie (čisté průsvitné lístky, světelná smítka, rozšiřující se světelná vlna ozvěny a zářivé jádro přímo nad posvátnou geometrií v pozadí). |
+| `src/utils/mandalaRenderer.ts` | Světelná mandala na Canvas 2D bez kruhového pozadí a vnitřní geometrie: průsvitné lístky s křišťálovým uzlem, vnější světelné body, smítka se světelnou stopou, dvojitá vlna ozvěny a vícevrstvé jádro. |
 | `src/utils/ambientAudio.ts` | Web Audio syntezátor (`CalmAudioEngine` / `calmAudio`) s prostorovým dozvukem, ambientním padem a křišťálovými tóny. |
-| `src/components/SacredGeometryBackdrop.tsx` | Živé pomalu plynoucí barevné tvary a posvátná geometrie prosvítající skrz tmavý matný skleněný film. |
+| `src/components/SacredGeometryBackdrop.tsx` | Živé pomalu plynoucí barevné tvary, posvátná geometrie s trojúhelníky, světelnými uzly, hvězdným prachem a lomovými oblouky pod matným tmavým sklem. |
 | `src/components/MandalaStage.tsx` | Otevřená bezrámečková mandala bez kruhového ohraničení, vznášející se jako světlo pod sklem. |
 | `src/components/NumberAnnouncement.tsx` | Plovoucí číslo v barvě aktuálního kroku, které při přechodu jemně přiletí a odletí. |
-| `src/components/MusicalKeysBar.tsx` | Pět průhledných osmiúhelníkových tlačítek z tekutého skla s lomem světla, odlesky, jemným barevným světelným pulzováním a animací pro melodii bez nápisů a čísel. |
+| `src/components/MusicalKeysBar.tsx` | Pět průhledných osmiúhelníkových tlačítek z tekutého skla s lomem světla, dvojitými odlesky, jemným barevným světelným pulzováním a animací pro melodii bez nápisů a čísel. |
 | `src/components/HeaderBar.tsx` | Bezešvá horní lišta z tmavého tekutého skla (název, hudba, karty, `CS / EN`). |
 | `src/components/StepMenuGrid.tsx` | Úsporné menu bez rámečku: krátká věta, tekutá skleněná tlačítka a sladěné `Začít`. |
 | `src/components/StepPracticeView.tsx` | Krok s číslem přímo ve větě, skleněnými osmiúhelníky a `Zpět` / `Další`. |
