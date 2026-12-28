@@ -317,21 +317,6 @@
   filter: brightness(1.18);
 }
 
-.footer-sub-link {
-  color: var(--theme-text-soft);
-  text-decoration: none;
-  background: transparent;
-  border: none;
-  padding: 0.2em 0.25em;
-  transition: color 220ms ease, text-shadow 220ms ease;
-}
-
-.footer-sub-link:hover,
-.footer-sub-link:focus-visible {
-  color: var(--theme-text);
-  text-shadow: 0 0 12px rgba(var(--theme-accent-rgb), 0.55);
-}
-
 .pipap-dev-neon-text {
   font-family: var(--font-display);
   font-size: clamp(12px, min(3vw, 2.4dvh), 16px);

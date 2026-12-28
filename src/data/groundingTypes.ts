@@ -77,17 +77,6 @@ export interface UiCopy {
   completionSentence: string;
   footerLinkLabel: string;
   footerLinkAria: string;
-  updatesButtonLabel: string;
-  updatesButtonAria: string;
-  updatesTitle: string;
-  updatesSubtitle: string;
-  updatesVersionLabel: string;
-  updatesCheckButton: string;
-  updatesChecking: string;
-  updatesUpToDate: string;
-  updatesAvailableInline: string;
-  updatesInstallNow: string;
-  updatesClose: string;
   swUpdatePromptText: string;
   swUpdateNowButton: string;
   swUpdateLaterButton: string;

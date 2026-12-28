@@ -409,7 +409,7 @@ export default function App() {
           </div>
         </main>
 
-        <PipapFooter locale={locale} copy={copy} />
+        <PipapFooter copy={copy} />
       </div>
       {exitRequested && <ExitOverlay copy={copy} onReturn={() => setExitRequested(false)} />}
     </>
