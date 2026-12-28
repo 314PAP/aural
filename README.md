@@ -31,10 +31,13 @@ Aplikace se nasazuje automaticky přes **GitHub Actions** při každém pushi do
    - Provádí `npm install` (nikoli `npm ci`, protože v projektu není `package-lock.json`), `npm run build`, vytvoří `dist/.nojekyll` a nasadí složku `dist` na GitHub Pages.
    - Nemazat ani nepřepisovat bez vážného důvodu.
 
-3. **Nastavení repozitáře na GitHubu**
+3. **Závislosti v [`package.json`](./package.json) (`esbuild` + `vite@8`)**
+   - Ponechat `"esbuild": "^0.27.0"` v `devDependencies`. Verze `vite@8` vyžaduje peerOptional `esbuild` `^0.27.0 || ^0.28.0` a `tsx@4.21.0` vyžaduje `~0.27.0`; díky tomu `npm install` v CI projde čistě bez `--force` a bez `--legacy-peer-deps`.
+
+4. **Nastavení repozitáře na GitHubu**
    - **Settings → Pages → Build and deployment → Source:** musí být vybráno **GitHub Actions**.
 
-4. **Nové assety a úpravy z AI Studio**
+5. **Nové assety a úpravy z AI Studio**
    - Nepoužívat napevno zapsané kořenové cesty jako `/obrazek.png` nebo `/assets/...`. Obrázky a soubory importovat přímo v kódu (ES `import`), aby jim Vite přidal prefix `/uzemneni-54321/`.
    - Před pushnutím větší úpravy stačí ověřit `npm run build` a zkontrolovat, že `dist/index.html` obsahuje odkazy začínající `/uzemneni-54321/assets/`.
    - Dodržovat pravidlo projektu: každý zdrojový soubor maximálně **420 řádků** a udržovat aktualizovanou [`MAPA.md`](./MAPA.md).
@@ -42,5 +45,6 @@ Aplikace se nasazuje automaticky přes **GitHub Actions** při každém pushi do
 ## Rychlý postup při problému s nasazením
 
 - **Bílá stránka na GitHub Pages:** zkontroluj `base` ve `vite.config.ts` a že `dist/index.html` odkazuje na `/uzemneni-54321/assets/...`.
+- **Chyba `ERESOLVE` na `esbuild` při `npm install`:** ujisti se, že `package.json` drží `"esbuild": "^0.27.0"` (nikoli `^0.25.0`), aby vyhovoval `vite@8` i `tsx@4.21.0`.
 - **Workflow selže při instalaci:** ujisti se, že v `.github/workflows/deploy.yml` zůstává `npm install` (nebo pokud se přidá `package-lock.json`, lze použít `npm ci`).
 - **Stránka se po pushi neaktualizuje:** zkontroluj záložku **Actions** v repozitáři a nastavení **Settings → Pages → Source: GitHub Actions**.

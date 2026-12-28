@@ -45,10 +45,11 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. K
 
 Veřejná adresa: **https://314pap.github.io/uzemneni-54321/**
 
-Aby budoucí úpravy a push z AI Studio nerozbily nasazení, dodržuj tyto čtyři pevné zásady:
+Aby budoucí úpravy a push z AI Studio nerozbily nasazení, dodržuj tyto pevné zásady:
 
 1. **`vite.config.ts` — `base` pro build:** ponechat `base: command === 'serve' ? '/' : '/uzemneni-54321/'`. Bez prefixu `/uzemneni-54321/` se na GitHub Pages nenačtou JS/CSS soubory a zobrazí se bílá stránka.
 2. **`.github/workflows/deploy.yml` — automatický build a deploy:** neměnit ani nemazat bez důvodu. Workflow při každém pushi do větve `main` spustí `npm install`, `npm run build`, vytvoří `dist/.nojekyll` a nasadí složku `dist` na GitHub Pages. Používá `npm install` (nikoli `npm ci`, protože v repozitáři není `package-lock.json`).
-3. **Cesty k souborům:** nevkládat pevné kořenové cesty `/assets/...` ani `/src/...` — veškeré assety importovat přes ES moduly nebo nechat zpracovat Vite podle `base`.
-4. **Nastavení na GitHubu (jednorázově):** v repozitáři nastavit **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. **`package.json` — kompatibilita `esbuild` a `vite@8`:** držet `esbuild` na `^0.27.0` (vyžaduje `vite@8` jako peerOptional `^0.27.0 || ^0.28.0` i `tsx@4.21.0` jako `~0.27.0`), aby `npm install` v CI prošel čistě bez `--force` a bez `--legacy-peer-deps`.
+4. **Cesty k souborům:** nevkládat pevné kořenové cesty `/assets/...` ani `/src/...` — veškeré assety importovat přes ES moduly nebo nechat zpracovat Vite podle `base`.
+5. **Nastavení na GitHubu (jednorázově):** v repozitáři nastavit **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
