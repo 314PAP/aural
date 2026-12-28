@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CompletionView } from './components/CompletionView';
+import { ExitOverlay } from './components/ExitOverlay';
 import { HeaderBar } from './components/HeaderBar';
 import { MandalaStage, type RippleSignal } from './components/MandalaStage';
 import { NumberAnnouncement } from './components/NumberAnnouncement';
@@ -55,6 +56,7 @@ export default function App() {
   const [melodyNoteId, setMelodyNoteId] = useState<GroundingStepConfig['id'] | null>(null);
   const [ripple, setRipple] = useState<RippleSignal | null>(null);
   const [glide, setGlide] = useState<GlideState | null>(null);
+  const [exitRequested, setExitRequested] = useState(false);
 
   const userMutedRef = useRef(false);
   const rippleSeqRef = useRef(0);
@@ -277,8 +279,21 @@ export default function App() {
   }, [ensureAmbientStarted, stepIndex, emitRipple, triggerGlide]);
 
   const handleRestart = useCallback(() => {
+    setExitRequested(false);
     handleEnterStep(0);
   }, [handleEnterStep]);
+
+  const handleExit = useCallback(() => {
+    clearCompletionMelody();
+    calmAudio.stopMusic();
+    setMusicEnabled(false);
+    window.close();
+    window.setTimeout(() => {
+      if (!window.closed) {
+        setExitRequested(true);
+      }
+    }, 120);
+  }, [clearCompletionMelody]);
 
   const handleMandalaClick = useCallback(() => {
     ensureAmbientStarted();
@@ -323,11 +338,11 @@ export default function App() {
   return (
     <>
       <SacredGeometryBackdrop />
+      <div className="under-glass-pane" aria-hidden="true" />
       <div className="safe-shell flex-1 flex flex-col items-center justify-between min-h-[100dvh] w-full max-w-[min(100%,72rem)] mx-auto gap-[clamp(0.75rem,2vh,1.4rem)]">
         <HeaderBar
             locale={locale}
             copy={copy}
-            view={view}
             musicEnabled={musicEnabled}
             onToggleMusic={handleToggleMusic}
             onSelectLocale={handleSelectLocale}
@@ -361,6 +376,7 @@ export default function App() {
                 locale={locale}
                 copy={copy}
                 onStart={() => handleEnterStep(0)}
+                onExit={handleExit}
                 onPlayKey={handlePlayKey}
               />
             )}
@@ -385,13 +401,14 @@ export default function App() {
                 melodyNoteId={melodyNoteId}
                 onPlayKey={handlePlayKey}
                 onRestart={handleRestart}
-                onGoHome={handleGoHome}
+                onExit={handleExit}
               />
             )}
           </main>
 
         <PipapFooter copy={copy} />
       </div>
+      {exitRequested && <ExitOverlay copy={copy} onReturn={() => setExitRequested(false)} />}
     </>
   );
 }

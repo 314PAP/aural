@@ -35,6 +35,8 @@ export interface MandalaConfig {
   spinSpeed: number;
   primaryRgb: [number, number, number];
   secondaryRgb: [number, number, number];
+  accentAltRgb: [number, number, number];
+  deepRgb: [number, number, number];
   highlightRgb: [number, number, number];
 }
 
@@ -52,7 +54,10 @@ export interface UiCopy {
   brandTitle: string;
   menuHeadline: string;
   startButton: string;
-  cardsButton: string;
+  exitButton: string;
+  exitTitle: string;
+  exitHint: string;
+  returnButton: string;
   backButton: string;
   nextButton: string;
   finishButton: string;
@@ -60,6 +65,12 @@ export interface UiCopy {
   musicOnLabel: string;
   musicOffLabel: string;
   musicToggleAria: string;
+  installLabel: string;
+  installAria: string;
+  iosInstallTitle: string;
+  iosInstallStep1: string;
+  iosInstallStep2: string;
+  iosInstallClose: string;
   tapMandalaAria: string;
   orbsGroupAria: string;
   langSwitchAria: string;

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/glassControls.css";
 
 :root {
   color-scheme: dark;
@@ -6,12 +7,12 @@
   --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --theme-deep: #03131b;
   --theme-mid: #072230;
-  --theme-glow: rgba(56, 224, 248, 0.22);
-  --theme-accent: #43e3f7;
-  --theme-accent-rgb: 67, 227, 247;
-  --theme-text: #9ceeff;
-  --theme-text-soft: #66cde3;
-  --theme-text-muted: #3e8da3;
+  --theme-glow: rgba(34, 176, 224, 0.22);
+  --theme-accent: #33c9e8;
+  --theme-accent-rgb: 51, 201, 232;
+  --theme-text: #8cdcf0;
+  --theme-text-soft: #58b8d6;
+  --theme-text-muted: #367d96;
   --theme-ink-on-accent: #031c24;
 }
 
@@ -49,10 +50,34 @@
   }
 }
 
-/* Bezpečná zóna pro notch a okraje obrazovky — bez rámečku kolem aplikace */
+/* Celá aplikace je zapečetěna pod jednou hladkou vrstvou tmavého optického skla */
+.under-glass-pane {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      142deg,
+      rgba(var(--theme-accent-rgb), 0.055) 0%,
+      transparent 28%,
+      transparent 66%,
+      rgba(var(--theme-accent-rgb), 0.035) 100%
+    ),
+    radial-gradient(
+      ellipse 120% 72% at 50% -18%,
+      rgba(var(--theme-accent-rgb), 0.095) 0%,
+      transparent 62%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(var(--theme-accent-rgb), 0.2),
+    inset 0 0 64px rgba(1, 5, 12, 0.34);
+}
+
+/* Bezpečná zóna pro notch a okraje obrazovky — obsah sedí pod optickým sklem */
 .safe-shell {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   padding-top: max(clamp(0.75rem, 2.2vh, 1.5rem), env(safe-area-inset-top));
   padding-right: max(clamp(0.9rem, 3.6vw, 3rem), env(safe-area-inset-right));
   padding-bottom: max(clamp(0.75rem, 2.2vh, 1.5rem), env(safe-area-inset-bottom));
@@ -63,8 +88,8 @@
 .frosted-glass-sheet {
   background: linear-gradient(
     160deg,
-    rgba(255, 255, 255, 0.025) 0%,
-    rgba(3, 7, 16, 0.14) 50%,
+    rgba(var(--theme-accent-rgb), 0.03) 0%,
+    rgba(3, 7, 16, 0.16) 50%,
     rgba(var(--theme-accent-rgb), 0.03) 100%
   );
 }
@@ -148,154 +173,6 @@
   letter-spacing: -0.015em;
 }
 
-/* Průsvitná tlačítka Liquid Glass (rok 2026) — lom světla, odlesk a tekutý pohyb */
-.liquid-btn-primary,
-.liquid-btn-glass {
-  position: relative;
-  overflow: hidden;
-  backdrop-filter: blur(14px) saturate(145%);
-  -webkit-backdrop-filter: blur(14px) saturate(145%);
-  transition:
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 300ms ease,
-    border-color 260ms ease,
-    color 240ms ease;
-}
-
-.liquid-btn-primary {
-  color: var(--theme-text);
-  background: linear-gradient(
-    142deg,
-    rgba(var(--theme-accent-rgb), 0.34) 0%,
-    rgba(var(--theme-accent-rgb), 0.14) 52%,
-    rgba(var(--theme-accent-rgb), 0.28) 100%
-  );
-  border: 1px solid rgba(var(--theme-accent-rgb), 0.56);
-  box-shadow:
-    0 12px 32px -12px rgba(var(--theme-accent-rgb), 0.62),
-    inset 0 1.5px 0 rgba(var(--theme-accent-rgb), 0.78),
-    inset 0 -8px 18px -10px rgba(var(--theme-accent-rgb), 0.52),
-    inset 0 0 18px -6px rgba(var(--theme-accent-rgb), 0.24);
-  text-shadow: 0 0 14px rgba(var(--theme-accent-rgb), 0.5);
-}
-
-.liquid-btn-glass {
-  background: linear-gradient(
-    148deg,
-    rgba(var(--theme-accent-rgb), 0.12) 0%,
-    rgba(6, 12, 24, 0.32) 55%,
-    rgba(var(--theme-accent-rgb), 0.08) 100%
-  );
-  border: 1px solid rgba(var(--theme-accent-rgb), 0.24);
-  box-shadow:
-    0 8px 22px -12px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(var(--theme-accent-rgb), 0.34),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.12);
-}
-
-/* Hladký tekutý odlesk klouzající po skle tlačítka */
-.liquid-btn-primary::before,
-.liquid-btn-glass::before {
-  content: "";
-  position: absolute;
-  inset: -40% auto -40% -65%;
-  width: 52%;
-  transform: skewX(-24deg) translateX(0);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(var(--theme-accent-rgb), 0.36) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.liquid-btn-primary:hover::before,
-.liquid-btn-glass:hover::before,
-.liquid-btn-primary:focus-visible::before {
-  transform: skewX(-24deg) translateX(420%);
-}
-
-.liquid-btn-primary:hover {
-  border-color: rgba(var(--theme-accent-rgb), 0.82);
-  box-shadow:
-    0 16px 38px -10px rgba(var(--theme-accent-rgb), 0.75),
-    inset 0 1.5px 0 rgba(var(--theme-accent-rgb), 0.92),
-    inset 0 -10px 22px -10px rgba(var(--theme-accent-rgb), 0.65);
-  transform: skewX(-1.5deg) translateY(-1px);
-}
-
-.liquid-btn-primary:active,
-.liquid-btn-glass:active {
-  transform: scale(0.975, 0.955);
-}
-
-/* Průhledná osmiúhelníková tlačítka z tekutého skla */
-.oct-stage {
-  perspective: 760px;
-}
-
-.oct-liquid-btn {
-  width: clamp(3.1rem, 6.7vw, 4.55rem);
-  aspect-ratio: 1 / 1;
-  transform-style: preserve-3d;
-  transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 320ms ease;
-}
-
-.oct-sheen-bar {
-  transform: translateX(-60px) rotate(28deg);
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes oct-liquid-flex {
-  0% { transform: rotateX(0deg) rotateY(0deg) skew(0deg, 0deg); }
-  28% { transform: rotateX(12deg) rotateY(-10deg) skew(-2.5deg, 1deg); }
-  62% { transform: rotateX(-8deg) rotateY(9deg) skew(1.8deg, -0.8deg); }
-  100% { transform: rotateX(0deg) rotateY(0deg) skew(0deg, 0deg); }
-}
-
-@keyframes oct-sheen-glide {
-  0% { transform: translateX(-56px) rotate(28deg); }
-  100% { transform: translateX(132px) rotate(28deg); }
-}
-
-.oct-liquid-btn:hover {
-  transform: rotateX(12deg) rotateY(-10deg) skewX(-2deg);
-}
-
-.oct-liquid-btn:hover .oct-sheen-bar {
-  animation: oct-sheen-glide 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.oct-liquid-btn:active {
-  animation: oct-liquid-flex 460ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.oct-liquid-btn[data-active="true"] {
-  transform: rotateX(8deg) rotateY(-6deg);
-}
-
-.oct-liquid-btn[data-playing="true"] {
-  animation: oct-liquid-flex 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.oct-liquid-btn[data-playing="true"] .oct-sheen-bar { animation: oct-sheen-glide 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-/* Jemný barevný dech světla tlačítek (pomalé, plynulé, bez blikání) */
-@keyframes oct-glow-breath {
-  0%, 100% { opacity: 0.36; }
-  50% { opacity: 0.92; }
-}
-.oct-glow-breath { animation: oct-glow-breath 6.2s ease-in-out infinite; }
-.liquid-btn-primary { animation: primary-glass-glow 6.8s ease-in-out infinite; }
-@keyframes primary-glass-glow {
-  0%, 100% { box-shadow: 0 12px 30px -12px rgba(var(--theme-accent-rgb), 0.45), inset 0 1.5px 0 rgba(var(--theme-accent-rgb), 0.7), inset 0 -8px 18px -10px rgba(var(--theme-accent-rgb), 0.44); }
-  50% { box-shadow: 0 14px 38px -10px rgba(var(--theme-accent-rgb), 0.76), inset 0 1.5px 0 rgba(var(--theme-accent-rgb), 0.92), inset 0 -10px 22px -10px rgba(var(--theme-accent-rgb), 0.64); }
-}
-
 /* Jemný přílet a odlet čísla bez zoomu a blikání */
 @keyframes number-glide-pass {
   0% { opacity: 0; transform: translateY(1.35rem); }
@@ -303,7 +180,10 @@
   68% { opacity: 0.94; transform: translateY(-0.22rem); }
   100% { opacity: 0; transform: translateY(-1.75rem); }
 }
-.number-glide { animation: number-glide-pass 1550ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+.number-glide {
+  animation: number-glide-pass 1550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 
 /* Neonový animovaný odkaz PIPAP : DEV bez rámečku (hladký tok barev, žádné blikání) */
 @keyframes pipap-neon-flow {
@@ -336,12 +216,12 @@
   letter-spacing: 0.26em;
   background: linear-gradient(
     90deg,
-    #3ce6ff 0%,
-    #42f0b0 22%,
-    #b28cff 48%,
-    #f7b254 74%,
-    #f584a8 88%,
-    #3ce6ff 100%
+    #33c9e8 0%,
+    #35d198 22%,
+    #a378f5 48%,
+    #e39f44 74%,
+    #e06e96 88%,
+    #33c9e8 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -371,6 +251,22 @@
   aspect-ratio: 1 / 1;
 }
 
+/* Skleněná vrstva lomu světla přímo na modálním okně iOS nápovědy a zavření */
+.glass-sheet-dialog {
+  background: linear-gradient(
+    162deg,
+    rgba(4, 14, 26, 0.88) 0%,
+    rgba(2, 8, 16, 0.92) 100%
+  );
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--theme-accent-rgb), 0.38),
+    inset 0 -10px 24px -16px rgba(var(--theme-accent-rgb), 0.25),
+    0 24px 60px -16px rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob-a,
   .aurora-blob-b,
@@ -379,11 +275,7 @@
   .aurora-blob-e,
   .pipap-dev-neon-text,
   .calm-appear,
-  .number-glide,
-  .oct-liquid-btn,
-  .oct-sheen-bar,
-  .oct-glow-breath,
-  .liquid-btn-primary {
+  .number-glide {
     animation: none;
   }
 
@@ -395,11 +287,6 @@
     opacity: 0;
   }
 
-  .oct-liquid-btn,
-  .liquid-btn-primary,
-  .liquid-btn-glass,
-  .liquid-btn-primary::before,
-  .liquid-btn-glass::before,
   .pipap-dev-neon {
     transition: none;
   }

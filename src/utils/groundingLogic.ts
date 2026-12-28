@@ -91,6 +91,8 @@ export function interpolateMandala(
     spinSpeed: lerpValue(current.spinSpeed, target.spinSpeed, factor),
     primaryRgb: lerpRgb(current.primaryRgb, target.primaryRgb, factor),
     secondaryRgb: lerpRgb(current.secondaryRgb, target.secondaryRgb, factor),
+    accentAltRgb: lerpRgb(current.accentAltRgb, target.accentAltRgb, factor),
+    deepRgb: lerpRgb(current.deepRgb, target.deepRgb, factor),
     highlightRgb: lerpRgb(current.highlightRgb, target.highlightRgb, factor),
   };
 }

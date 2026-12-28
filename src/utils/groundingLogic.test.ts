@@ -39,7 +39,23 @@ test('mandala interpolation morphs smoothly between states without overshoot', (
 
   assert.equal(mid.petals, (see.petals + taste.petals) / 2);
   assert.equal(mid.primaryRgb[0], (see.primaryRgb[0] + taste.primaryRgb[0]) / 2);
+  assert.equal(mid.accentAltRgb[1], (see.accentAltRgb[1] + taste.accentAltRgb[1]) / 2);
+  assert.equal(mid.deepRgb[2], (see.deepRgb[2] + taste.deepRgb[2]) / 2);
   assert.equal(mid.spinSpeed, (see.spinSpeed + taste.spinSpeed) / 2);
+});
+
+test('all mandala states avoid white RGB values and offer multi-shade depth', () => {
+  const states = ['menu', 'see', 'touch', 'hear', 'smell', 'taste', 'complete'] as const;
+  for (const state of states) {
+    const cfg = getMandalaConfigForState(state);
+    const colors = [cfg.primaryRgb, cfg.secondaryRgb, cfg.accentAltRgb, cfg.deepRgb, cfg.highlightRgb];
+    for (const rgb of colors) {
+      assert.ok(Math.max(...rgb) <= 235, `Expected non-white RGB in ${state}`);
+      assert.ok(Math.min(...rgb) < 200, `Expected saturated RGB in ${state}`);
+    }
+    assert.notDeepEqual(cfg.primaryRgb, cfg.accentAltRgb);
+    assert.notDeepEqual(cfg.primaryRgb, cfg.secondaryRgb);
+  }
 });
 
 test('parseInitialView supports autostart, step id/count, and complete view', () => {

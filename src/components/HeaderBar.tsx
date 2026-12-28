@@ -1,10 +1,10 @@
-import { LayoutGrid, Volume2, VolumeX } from 'lucide-react';
-import type { Locale, UiCopy, ViewMode } from '../data/groundingTypes';
+import { Volume2, VolumeX } from 'lucide-react';
+import type { Locale, UiCopy } from '../data/groundingTypes';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderBarProps {
   locale: Locale;
   copy: UiCopy;
-  view: ViewMode;
   musicEnabled: boolean;
   onToggleMusic: () => void;
   onSelectLocale: (next: Locale) => void;
@@ -14,7 +14,6 @@ interface HeaderBarProps {
 export function HeaderBar({
   locale,
   copy,
-  view,
   musicEnabled,
   onToggleMusic,
   onSelectLocale,
@@ -32,6 +31,8 @@ export function HeaderBar({
       </button>
 
       <div className="flex items-center gap-[clamp(0.35rem,1vw,0.75rem)] shrink-0">
+        <PWAInstallButton copy={copy} />
+
         <button
           type="button"
           aria-pressed={musicEnabled}
@@ -52,18 +53,6 @@ export function HeaderBar({
           </span>
         </button>
 
-        {view !== 'menu' && (
-          <button
-            type="button"
-            onClick={onGoHome}
-            aria-label={copy.cardsButton}
-            className="liquid-btn-glass type-meta inline-flex items-center gap-[0.4em] px-[0.78em] py-[0.5em] min-h-[2.6rem] rounded-full text-[var(--theme-text-soft)] hover:text-[var(--theme-text)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
-          >
-            <LayoutGrid className="relative z-10 w-[1em] h-[1em] shrink-0" aria-hidden="true" />
-            <span className="relative z-10 hidden sm:inline">{copy.cardsButton}</span>
-          </button>
-        )}
-
         <div
           role="group"
           aria-label={copy.langSwitchAria}
@@ -81,10 +70,10 @@ export function HeaderBar({
                 style={{
                   color: active ? 'var(--theme-text)' : 'var(--theme-text-muted)',
                   background: active
-                    ? 'linear-gradient(145deg, rgba(var(--theme-accent-rgb), 0.3), rgba(var(--theme-accent-rgb), 0.14))'
+                    ? 'linear-gradient(160deg, rgba(2, 8, 18, 0.36), rgba(var(--theme-accent-rgb), 0.28))'
                     : 'transparent',
                   boxShadow: active
-                    ? 'inset 0 1px 0 rgba(var(--theme-accent-rgb), 0.5)'
+                    ? 'inset 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.45)'
                     : 'none',
                 }}
               >

@@ -37,30 +37,30 @@ export function MusicalKeysBar({
         const meniscusId = `liquid-meniscus-${step.id}`;
 
         return (
-          <button
-            key={step.id}
-            type="button"
-            data-active={isActive ? 'true' : 'false'}
-            data-playing={isPlaying ? 'true' : 'false'}
-            aria-current={isActive ? 'step' : undefined}
-            aria-label={`${step.count} ${step.shortLabel[locale]}`}
-            onClick={() => onPlayKey(index)}
-            className="oct-liquid-btn relative shrink-0 cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-offset-4"
-            style={{
-              outlineColor: accentHex,
-              filter: isLit
-                ? `drop-shadow(0 0 18px rgba(${accentRgb}, 0.72)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45))`
-                : `drop-shadow(0 0 8px rgba(${accentRgb}, 0.28)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42))`,
-            }}
-          >
+          <div key={step.id} className="oct-well relative shrink-0">
             <span
               aria-hidden="true"
-              className="oct-glow-breath pointer-events-none absolute -inset-[28%] rounded-full"
+              className="oct-glow-breath pointer-events-none absolute inset-[2%] rounded-full"
               style={{
-                background: `radial-gradient(circle, rgba(${accentRgb}, ${isLit ? 0.62 : 0.42}) 0%, rgba(${accentRgb}, 0.14) 44%, transparent 72%)`,
+                background: `radial-gradient(circle, rgba(${accentRgb}, ${isLit ? 0.56 : 0.34}) 0%, rgba(${accentRgb}, 0.1) 48%, transparent 72%)`,
                 animationDelay: `${index * -1.3}s`,
               }}
             />
+            <button
+              type="button"
+              data-active={isActive ? 'true' : 'false'}
+              data-playing={isPlaying ? 'true' : 'false'}
+              aria-current={isActive ? 'step' : undefined}
+              aria-label={`${step.count} ${step.shortLabel[locale]}`}
+              onClick={() => onPlayKey(index)}
+              className="oct-liquid-btn relative z-10 cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-offset-2"
+              style={{
+                outlineColor: accentHex,
+                filter: isLit
+                  ? `drop-shadow(0 0 10px rgba(${accentRgb}, 0.6))`
+                  : `drop-shadow(0 2px 6px rgba(0, 0, 0, 0.58))`,
+              }}
+            >
             <svg
               viewBox="0 0 100 100"
               aria-hidden="true"
@@ -71,33 +71,33 @@ export function MusicalKeysBar({
                   <polygon points={OUTER_OCT} />
                 </clipPath>
 
-                {/* Průhledné tělo tekutého skla s lomem světla */}
+                {/* Průhledné barevné tělo tekutého skla s lomem světla */}
                 <linearGradient id={bodyGradId} x1="16%" y1="4%" x2="84%" y2="96%">
-                  <stop offset="0%" stopColor={orbLight} stopOpacity={isLit ? '0.42' : '0.24'} />
-                  <stop offset="32%" stopColor={orbCore} stopOpacity={isLit ? '0.2' : '0.1'} />
-                  <stop offset="68%" stopColor={orbShadow} stopOpacity={isLit ? '0.32' : '0.22'} />
-                  <stop offset="100%" stopColor={accentHex} stopOpacity={isLit ? '0.44' : '0.26'} />
+                  <stop offset="0%" stopColor={orbLight} stopOpacity={isLit ? '0.78' : '0.56'} />
+                  <stop offset="34%" stopColor={orbCore} stopOpacity={isLit ? '0.58' : '0.38'} />
+                  <stop offset="70%" stopColor={orbShadow} stopOpacity={isLit ? '0.68' : '0.52'} />
+                  <stop offset="100%" stopColor={accentHex} stopOpacity={isLit ? '0.84' : '0.62'} />
                 </linearGradient>
 
                 {/* Chromatický refrakční okraj skleněné čočky */}
                 <linearGradient id={rimGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor={orbLight} stopOpacity={isLit ? '0.96' : '0.74'} />
-                  <stop offset="38%" stopColor={accentHex} stopOpacity={isLit ? '0.52' : '0.3'} />
-                  <stop offset="72%" stopColor={orbShadow} stopOpacity="0.45" />
-                  <stop offset="100%" stopColor={orbLight} stopOpacity={isLit ? '0.88' : '0.56'} />
+                  <stop offset="0%" stopColor={orbLight} stopOpacity={isLit ? '0.98' : '0.84'} />
+                  <stop offset="38%" stopColor={accentHex} stopOpacity={isLit ? '0.82' : '0.58'} />
+                  <stop offset="72%" stopColor={orbCore} stopOpacity="0.65" />
+                  <stop offset="100%" stopColor={orbLight} stopOpacity={isLit ? '0.94' : '0.72'} />
                 </linearGradient>
 
                 {/* Spodní optická kaustika (světlo ohnuté čočkou dolů) */}
                 <radialGradient id={causticId} cx="52%" cy="84%" r="48%">
-                  <stop offset="0%" stopColor={orbLight} stopOpacity={isLit ? '0.9' : '0.54'} />
-                  <stop offset="48%" stopColor={accentHex} stopOpacity={isLit ? '0.48' : '0.22'} />
+                  <stop offset="0%" stopColor={orbLight} stopOpacity={isLit ? '0.92' : '0.66'} />
+                  <stop offset="48%" stopColor={accentHex} stopOpacity={isLit ? '0.62' : '0.38'} />
                   <stop offset="100%" stopColor={orbCore} stopOpacity="0" />
                 </radialGradient>
 
                 {/* Horní tekutý meniskus (mokrý lesk) */}
                 <radialGradient id={meniscusId} cx="36%" cy="22%" r="44%">
-                  <stop offset="0%" stopColor={orbLight} stopOpacity={isLit ? '0.85' : '0.62'} />
-                  <stop offset="65%" stopColor={orbLight} stopOpacity="0.14" />
+                  <stop offset="0%" stopColor={orbLight} stopOpacity={isLit ? '0.88' : '0.68'} />
+                  <stop offset="65%" stopColor={orbLight} stopOpacity="0.22" />
                   <stop offset="100%" stopColor={orbLight} stopOpacity="0" />
                 </radialGradient>
               </defs>
@@ -107,7 +107,7 @@ export function MusicalKeysBar({
                 points={OUTER_OCT}
                 fill={`url(#${bodyGradId})`}
                 stroke={`url(#${rimGradId})`}
-                strokeWidth={isLit ? '2' : '1.45'}
+                strokeWidth={isLit ? '2.4' : '1.9'}
               />
 
               {/* Vnitřní lomené vrstvy a plynoucí lesk */}
@@ -177,7 +177,8 @@ export function MusicalKeysBar({
                 />
               </g>
             </svg>
-          </button>
+            </button>
+          </div>
         );
       })}
     </div>
