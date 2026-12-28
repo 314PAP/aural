@@ -21,6 +21,7 @@
   html,
   body {
     margin: 0;
+    width: 100%;
     min-height: 100%;
     background-color: var(--theme-deep);
     color: var(--theme-text);
@@ -32,10 +33,12 @@
   }
 
   #root {
+    width: 100%;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
     position: relative;
+    overflow-x: hidden;
     background: linear-gradient(168deg, var(--theme-mid) 0%, var(--theme-deep) 58%, #02040a 100%);
   }
 
@@ -110,14 +113,69 @@
   transition: background 850ms ease;
 }
 
-/* Bezpečná zóna pro notch a okraje obrazovky — obsah sedí za skleněnou deskou */
+/* Bezpečná zóna pro notch a okraje obrazovky — poměrově pro všechny úhlopříčky */
 .safe-shell {
   position: relative;
   z-index: 3;
-  padding-top: max(clamp(0.75rem, 2.2vh, 1.5rem), env(safe-area-inset-top));
-  padding-right: max(clamp(0.9rem, 3.6vw, 3rem), env(safe-area-inset-right));
-  padding-bottom: max(clamp(0.75rem, 2.2vh, 1.5rem), env(safe-area-inset-bottom));
-  padding-left: max(clamp(0.9rem, 3.6vw, 3rem), env(safe-area-inset-left));
+  width: 100%;
+  max-width: min(100%, 74rem);
+  padding-top: max(clamp(8px, 1.8dvh, 24px), env(safe-area-inset-top));
+  padding-right: max(clamp(12px, 3.2vw, 48px), env(safe-area-inset-right));
+  padding-bottom: max(clamp(8px, 1.8dvh, 24px), env(safe-area-inset-bottom));
+  padding-left: max(clamp(12px, 3.2vw, 48px), env(safe-area-inset-left));
+}
+
+/* Hlavní scéna — na výšku svisle, v nízkém režimu na šířku vyváženě do 2 sloupců */
+.stage-layout {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.2dvh, 24px);
+}
+
+.stage-controls {
+  width: 100%;
+  min-width: 0;
+  max-width: min(100%, 42rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(10px, 2.1dvh, 22px);
+}
+
+.mandala-frame {
+  width: min(62vw, 35dvh, 24rem);
+  aspect-ratio: 1 / 1;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .safe-shell {
+    padding-top: max(clamp(6px, 1.6dvh, 14px), env(safe-area-inset-top));
+    padding-bottom: max(clamp(6px, 1.6dvh, 14px), env(safe-area-inset-bottom));
+    padding-right: max(clamp(14px, 3vw, 36px), env(safe-area-inset-right));
+    padding-left: max(clamp(14px, 3vw, 36px), env(safe-area-inset-left));
+  }
+
+  .stage-layout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    max-width: min(100%, 58rem);
+    gap: clamp(12px, 3vw, 32px);
+  }
+
+  .stage-controls {
+    gap: clamp(8px, 2.4dvh, 16px);
+  }
+
+  .mandala-frame {
+    width: min(33vw, 55dvh, 19rem);
+  }
 }
 
 /* Jemný povrchový film tmavého matného skla nad barevnou polární září */
@@ -175,24 +233,24 @@
 .aurora-blob-d { animation: aurora-drift-d 37s ease-in-out infinite; }
 .aurora-blob-e { animation: aurora-drift-e 26s ease-in-out infinite; }
 
-/* Typografie výhradně přes clamp() — bez bílé barvy */
+/* Typografie výhradně přes clamp() — bezpečná vůči škálování písma v mobilu i na desktopu */
 .type-brand {
   font-family: var(--font-brand);
-  font-size: clamp(1.38rem, 2.65vw, 2.12rem);
+  font-size: clamp(18px, min(5.2vw, 4.6dvh), 34px);
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: clamp(0.06em, 0.35vw, 0.16em);
 }
 
 .type-hero {
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 3.2vw, 2.45rem);
-  line-height: 1.15;
+  font-size: clamp(20px, min(5.6vw, 4.6dvh), 40px);
+  line-height: 1.16;
   letter-spacing: -0.025em;
 }
 
 .type-step-sentence {
   font-family: var(--font-display);
-  font-size: clamp(1.38rem, 2.9vw, 2.15rem);
+  font-size: clamp(19px, min(5.1vw, 4.3dvh), 36px);
   line-height: 1.2;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -200,26 +258,26 @@
 
 .type-glide-numeral {
   font-family: var(--font-display);
-  font-size: clamp(4.6rem, 12vw, 8.2rem);
+  font-size: clamp(54px, min(17vmin, 13vw), 132px);
   line-height: 0.92;
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
 }
 
 .type-body {
-  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
-  line-height: 1.46;
+  font-size: clamp(13.5px, min(3.6vw, 3dvh), 16.5px);
+  line-height: 1.42;
 }
 
 .type-meta {
-  font-size: clamp(0.75rem, 0.92vw, 0.86rem);
-  line-height: 1.3;
+  font-size: clamp(11px, min(2.9vw, 2.4dvh), 14px);
+  line-height: 1.25;
 }
 
 .type-closing {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.6vw, 2.05rem);
-  line-height: 1.26;
+  font-size: clamp(18px, min(4.6vw, 4dvh), 33px);
+  line-height: 1.24;
   letter-spacing: -0.015em;
 }
 
@@ -245,7 +303,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.2em 0.4em;
+  padding: 0.15em 0.35em;
   text-decoration: none;
   background: transparent;
   border: none;
@@ -259,11 +317,26 @@
   filter: brightness(1.18);
 }
 
+.footer-sub-link {
+  color: var(--theme-text-soft);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0.2em 0.25em;
+  transition: color 220ms ease, text-shadow 220ms ease;
+}
+
+.footer-sub-link:hover,
+.footer-sub-link:focus-visible {
+  color: var(--theme-text);
+  text-shadow: 0 0 12px rgba(var(--theme-accent-rgb), 0.55);
+}
+
 .pipap-dev-neon-text {
   font-family: var(--font-display);
-  font-size: clamp(0.84rem, 1.1vw, 1rem);
+  font-size: clamp(12px, min(3vw, 2.4dvh), 16px);
   font-weight: 700;
-  letter-spacing: 0.26em;
+  letter-spacing: clamp(0.16em, 0.5vw, 0.26em);
   background: linear-gradient(
     90deg,
     #33c9e8 0%,
@@ -290,13 +363,10 @@
   animation: calm-appear 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.mandala-frame {
-  width: min(72vw, 38dvh, 23.5rem);
-  aspect-ratio: 1 / 1;
-}
-
 /* Skleněná vrstva lomu světla přímo na modálním okně iOS nápovědy a zavření */
 .glass-sheet-dialog {
+  max-height: 90dvh;
+  overflow-y: auto;
   background: linear-gradient(
     162deg,
     rgba(4, 14, 26, 0.88) 0%,

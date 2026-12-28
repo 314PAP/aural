@@ -13,7 +13,7 @@ export default defineConfig(({command}) => {
       react(),
       tailwindcss(),
       VitePWA({
-        registerType: 'autoUpdate',
+        registerType: 'prompt',
         base: basePath,
         includeAssets: [
           'favicon.svg',
@@ -32,7 +32,7 @@ export default defineConfig(({command}) => {
           theme_color: '#041320',
           background_color: '#02060f',
           display: 'standalone',
-          orientation: 'portrait-primary',
+          orientation: 'any',
           start_url: basePath,
           scope: basePath,
           icons: [
@@ -58,6 +58,7 @@ export default defineConfig(({command}) => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globIgnores: ['**/assets/aistudio/**'],
           navigateFallback: `${basePath}index.html`,
           runtimeCaching: [
             {

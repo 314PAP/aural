@@ -340,18 +340,19 @@ export default function App() {
       <SacredGeometryBackdrop />
       <div className="under-glass-pane" aria-hidden="true" />
       <div className="over-glass-glaze" aria-hidden="true" />
-      <div className="safe-shell flex-1 flex flex-col items-center justify-between min-h-[100dvh] w-full max-w-[min(100%,72rem)] mx-auto gap-[clamp(0.75rem,2vh,1.4rem)]">
+      <div className="safe-shell flex-1 flex flex-col items-center justify-between min-h-[100dvh] mx-auto gap-[min(1.8dvh,1.25rem)]">
         <HeaderBar
-            locale={locale}
-            copy={copy}
-            musicEnabled={musicEnabled}
-            onToggleMusic={handleToggleMusic}
-            onSelectLocale={handleSelectLocale}
-            onGoHome={handleGoHome}
-          />
+          locale={locale}
+          copy={copy}
+          musicEnabled={musicEnabled}
+          onToggleMusic={handleToggleMusic}
+          onSelectLocale={handleSelectLocale}
+          onGoHome={handleGoHome}
+        />
 
-          <main className="flex flex-col items-center justify-center gap-[clamp(0.9rem,2.3vh,1.6rem)] py-[clamp(0.25rem,0.9vh,0.75rem)]">
-            <div className="relative flex items-center justify-center">
+        <main className="w-full min-w-0 flex-1 flex flex-col items-center justify-center py-[min(0.6dvh,0.4rem)]">
+          <div className="stage-layout">
+            <div className="relative flex items-center justify-center shrink-0">
               <MandalaStage
                 stateId={mandalaState}
                 accentHex={activePalette.accentHex}
@@ -405,9 +406,10 @@ export default function App() {
                 onExit={handleExit}
               />
             )}
-          </main>
+          </div>
+        </main>
 
-        <PipapFooter copy={copy} />
+        <PipapFooter locale={locale} copy={copy} />
       </div>
       {exitRequested && <ExitOverlay copy={copy} onReturn={() => setExitRequested(false)} />}
     </>

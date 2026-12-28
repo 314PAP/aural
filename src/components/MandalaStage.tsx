@@ -119,7 +119,13 @@ export function MandalaStage({
     syncGeometry();
     const observer = new ResizeObserver(syncGeometry);
     observer.observe(container);
+    if (container.parentElement?.parentElement) {
+      observer.observe(container.parentElement.parentElement);
+    }
+    observer.observe(document.body);
     window.addEventListener('resize', syncGeometry);
+    window.addEventListener('orientationchange', syncGeometry);
+    window.visualViewport?.addEventListener('resize', syncGeometry);
 
     const renderLoop = (now: number) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
@@ -201,6 +207,8 @@ export function MandalaStage({
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener('resize', syncGeometry);
+      window.removeEventListener('orientationchange', syncGeometry);
+      window.visualViewport?.removeEventListener('resize', syncGeometry);
       motionQuery.removeEventListener('change', handleMotionChange);
     };
   }, []);

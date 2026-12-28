@@ -27,9 +27,9 @@ export function PWAInstallButton({ copy }: PWAInstallButtonProps) {
           void install();
         }}
         aria-label={copy.installAria}
-        className="glass-cube-btn type-meta inline-flex items-center justify-center gap-[0.4em] px-[0.78em] py-[0.44em] min-h-[2.5rem] min-w-[2.5rem] text-[var(--theme-text)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+        className="glass-cube-btn glass-cube-header type-meta inline-flex items-center justify-center gap-[0.4em] text-[var(--theme-text)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
       >
-        <Download className="relative z-10 w-[1em] h-[1em] shrink-0" aria-hidden="true" />
+        <Download className="relative z-10 w-[1.12em] h-[1.12em] shrink-0" aria-hidden="true" />
         <span className="relative z-10 hidden sm:inline">{copy.installLabel}</span>
       </button>
     );
@@ -45,9 +45,9 @@ export function PWAInstallButton({ copy }: PWAInstallButtonProps) {
           setShowIOSGuide(true);
         }}
         aria-label={copy.installAria}
-        className="glass-cube-btn type-meta inline-flex items-center justify-center gap-[0.4em] px-[0.78em] py-[0.44em] min-h-[2.5rem] min-w-[2.5rem] text-[var(--theme-text)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+        className="glass-cube-btn glass-cube-header type-meta inline-flex items-center justify-center gap-[0.4em] text-[var(--theme-text)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
       >
-        <Download className="relative z-10 w-[1em] h-[1em] shrink-0" aria-hidden="true" />
+        <Download className="relative z-10 w-[1.12em] h-[1.12em] shrink-0" aria-hidden="true" />
         <span className="relative z-10 hidden sm:inline">{copy.installLabel}</span>
       </button>
 
@@ -73,7 +73,7 @@ export function PWAInstallButton({ copy }: PWAInstallButtonProps) {
                 triggerPress('ios-close');
                 setShowIOSGuide(false);
               }}
-              className="glass-cube-primary type-body font-semibold inline-flex items-center justify-center px-[1.6em] py-[0.68em] min-h-[2.85rem] cursor-pointer"
+              className="glass-cube-primary glass-cube-action type-body font-semibold inline-flex items-center justify-center cursor-pointer"
             >
               <span className="relative z-10">{copy.iosInstallClose}</span>
             </button>

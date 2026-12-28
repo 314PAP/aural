@@ -25,7 +25,7 @@ export function HeaderBar({
   const letters = Array.from(copy.brandTitle);
 
   return (
-    <header className="w-full max-w-[min(100%,72rem)] mx-auto flex items-center justify-between gap-3">
+    <header className="w-full min-w-0 max-w-[min(100%,74rem)] mx-auto flex items-center justify-between gap-[min(2vw,0.85rem)]">
       <button
         type="button"
         data-pressed={pressedKey === 'brand' ? 'true' : 'false'}
@@ -34,7 +34,7 @@ export function HeaderBar({
           onGoHome();
         }}
         aria-label={copy.brandTitle}
-        className="type-brand font-bold transition-transform duration-150 active:translate-y-[2px] active:scale-[0.96] px-[0.1em] py-[0.18em] whitespace-nowrap shrink-0 cursor-pointer bg-transparent border-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
+        className="type-brand font-bold transition-transform duration-150 active:translate-y-[2px] active:scale-[0.96] px-[0.06em] py-[0.14em] whitespace-nowrap shrink-0 cursor-pointer bg-transparent border-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
       >
         {letters.map((char, index) => {
           const palette = GROUNDING_STEPS[index % GROUNDING_STEPS.length].palette;
@@ -52,7 +52,7 @@ export function HeaderBar({
         })}
       </button>
 
-      <div className="flex items-center gap-[0.48rem] shrink-0">
+      <div className="flex items-center gap-[min(1.4vw,0.5rem)] shrink-0">
         <PWAInstallButton copy={copy} />
 
         <button
@@ -64,16 +64,16 @@ export function HeaderBar({
             triggerPress('music');
             onToggleMusic();
           }}
-          className="glass-cube-btn type-meta inline-flex items-center justify-center gap-[0.42em] px-[0.82em] py-[0.46em] min-h-[2.55rem] min-w-[2.55rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+          className="glass-cube-btn glass-cube-header type-meta inline-flex items-center justify-center gap-[0.42em] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
           style={{
             color: musicEnabled ? 'var(--theme-text)' : 'var(--theme-text-soft)',
             opacity: musicEnabled ? 1 : 0.88,
           }}
         >
           {musicEnabled ? (
-            <Volume2 className="relative z-10 w-[1em] h-[1em] shrink-0" aria-hidden="true" />
+            <Volume2 className="relative z-10 w-[1.15em] h-[1.15em] shrink-0" aria-hidden="true" />
           ) : (
-            <VolumeX className="relative z-10 w-[1em] h-[1em] shrink-0" aria-hidden="true" />
+            <VolumeX className="relative z-10 w-[1.15em] h-[1.15em] shrink-0" aria-hidden="true" />
           )}
           <span className="relative z-10 hidden sm:inline">
             {musicEnabled ? copy.musicOnLabel : copy.musicOffLabel}
@@ -83,7 +83,7 @@ export function HeaderBar({
         <div
           role="group"
           aria-label={copy.langSwitchAria}
-          className="inline-flex items-center gap-[0.38rem] shrink-0"
+          className="inline-flex items-center gap-[min(1.2vw,0.4rem)] shrink-0"
         >
           {(['cs', 'en'] as const).map((lang) => {
             const active = locale === lang;
@@ -97,7 +97,7 @@ export function HeaderBar({
                   triggerPress(`lang-${lang}`);
                   onSelectLocale(lang);
                 }}
-                className={`${active ? 'glass-cube-primary' : 'glass-cube-btn'} relative z-10 type-meta font-semibold uppercase inline-flex items-center justify-center px-[0.72em] py-[0.4em] min-h-[2.55rem] min-w-[2.6rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]`}
+                className={`${active ? 'glass-cube-primary' : 'glass-cube-btn'} glass-cube-header relative z-10 type-meta font-semibold uppercase inline-flex items-center justify-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]`}
                 style={{
                   color: active ? 'var(--theme-text)' : 'var(--theme-text-soft)',
                   opacity: active ? 1 : 0.86,

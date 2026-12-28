@@ -24,7 +24,7 @@ export function MusicalKeysBar({
     <div
       role="group"
       aria-label={groupAriaLabel}
-      className="cube-stage flex items-center justify-center gap-[clamp(0.58rem,2.15vw,1.38rem)] py-[0.2rem]"
+      className="cube-stage w-full max-w-full flex items-center justify-center gap-[min(2.3vw,2.1dvh,1.35rem)] py-[min(0.6dvh,0.25rem)]"
     >
       {GROUNDING_STEPS.map((step, index) => {
         const isActive = activeStepId === step.id;

@@ -14,16 +14,18 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **
 | `public/apple-touch-icon.png` | Ikona AURAL 180×180 PNG pro iOS Safari (přidání na plochu). |
 | `metadata.json` | Název a popis aplikace pro AI Studio. |
 | `README.md` | Návod ke spuštění a bezpečnému nasazení na GitHub Pages (pravidla pro úpravy v AI Studio). |
-| `vite.config.ts` | Konfigurace Vite s `base: '/aural/'` pro produkční build na GitHub Pages (a `/` při lokálním dev serveru) + `vite-plugin-pwa` (manifest, ikony, Workbox offline cache). |
+| `vite.config.ts` | Konfigurace Vite s `base: '/aural/'` pro produkční build na GitHub Pages (a `/` při lokálním dev serveru) + `vite-plugin-pwa` (`registerType: 'prompt'`, manifest, ikony, Workbox offline cache s vyloučením `assets/aistudio`). |
 | `.github/workflows/deploy.yml` | GitHub Actions workflow pro automatický build (`dist`) a nasazení na GitHub Pages při každém pushi do `main`. |
-| `src/index.css` | Tailwind v4, import `src/styles/glassControls.css`, jednolitá souvislá skleněná deska s projekcí barev mandaly a pozadí (`.under-glass-pane`, `.over-glass-glaze`), dvouvrstvá protiběžná rotace posvátné geometrie (`.sacred-orbit-slow`, `.sacred-orbit-counter`), plynoucí barevné tvary (`.aurora-blob-*`), modální sklo (`.glass-sheet-dialog`), bezrámečkový neonový odkaz (`.pipap-dev-neon`), typografie `clamp()`, bezpečná zóna notch (`.safe-shell`). |
-| `src/styles/glassControls.css` | Skleněné kostky přímo v desce (`.glass-cube-btn`, `.glass-cube-primary`, `.glass-cube-key`) — hranaté se zaoblenými rohy, průhledné, vnitřní barevná záře, zkosené lomové hrany, neonový okraj, zamačknutí dovnitř a návrat (`glass-cube-rebound`). |
+| `src/index.css` | Tailwind v4, import `src/styles/glassControls.css`, jednolitá souvislá skleněná deska s projekcí barev mandaly a pozadí (`.under-glass-pane`, `.over-glass-glaze`), dvouvrstvá protiběžná rotace posvátné geometrie (`.sacred-orbit-slow`, `.sacred-orbit-counter`), plynoucí barevné tvary (`.aurora-blob-*`), modální sklo (`.glass-sheet-dialog`), bezrámečkový neonový odkaz (`.pipap-dev-neon`, `.footer-sub-link`), responzivní rozvržení pro výšku i šířku (`.stage-layout`, `.stage-controls`, `.mandala-frame`), typografie `clamp()`, bezpečná zóna notch (`.safe-shell`). |
+| `src/styles/glassControls.css` | Skleněné kostky přímo v desce (`.glass-cube-btn`, `.glass-cube-primary`, `.glass-cube-key`, `.glass-cube-header`, `.glass-cube-action`) — poměrové rozměry pro mobil, tablet i počítač bez pevných pixelů, hranaté se zaoblenými rohy, průhledné, vnitřní barevná záře, neonový okraj, zamačknutí dovnitř a návrat (`glass-cube-rebound`). |
 | `src/main.tsx` | Vstupní bod React aplikace. |
-| `src/App.tsx` | Hlavní orchestrátor stavů, synchronizace palety přes `useLayoutEffect`, automatické spuštění hudby po prvním klepnutí, ukázková melodie na konci, akce `Ukončit` (`window.close()` + `ExitOverlay`), jednolitá skleněná vrstva `.under-glass-pane` / `.over-glass-glaze` a klávesové zkratky (`1–5`, šipky, `Escape`). |
+| `src/App.tsx` | Hlavní orchestrátor stavů, synchronizace palety přes `useLayoutEffect`, automatické spuštění hudby po prvním klepnutí, ukázková melodie na konci, akce `Ukončit` (`window.close()` + `ExitOverlay`), responzivní kontejner `.stage-layout`, jednolitá skleněná vrstva `.under-glass-pane` / `.over-glass-glaze` a klávesové zkratky (`1–5`, šipky, `Escape`). |
 | `src/hooks/usePWAInstall.ts` | Hook pro instalaci PWA (`beforeinstallprompt`, `appinstalled`, detekce `standalone` a iOS Safari). |
+| `src/hooks/useAppUpdates.ts` | Hook pro registraci Service Workeru (`virtual:pwa-register/react`), detekci nové verze (`needRefresh`), kontrolu při návratu do okna a ruční kontrolu aktualizací. |
 | `src/hooks/usePressPulse.ts` | Taktilní zpětná vazba tlačítek (`pressedKey`, `triggerPress`) pro zamačknutí dovnitř do skla a návrat. |
-| `src/data/groundingTypes.ts` | TypeScript typy včetně rozšířené `MandalaConfig` (`accentAltRgb`, `deepRgb`) a `UiCopy` pro `Ukončit` i instalaci PWA. |
+| `src/data/groundingTypes.ts` | TypeScript typy včetně rozšířené `MandalaConfig` (`accentAltRgb`, `deepRgb`) a `UiCopy` pro `Ukončit`, instalaci PWA, rozcestník a aktualizace. |
 | `src/data/groundingSteps.ts` | Syté víceodstínové palety bez bílé pro všechny kroky (`MENU_PALETTE`, `COMPLETE_PALETTE`, `GROUNDING_STEPS`), parametry mandaly, pentatonické tóny a texty CS/EN. |
+| `src/data/releaseNotes.ts` | Aktuální verze aplikace (`APP_VERSION`) a dvojjazyčný seznam aktualizací (`APP_RELEASES`) v češtině i angličtině. |
 | `src/utils/groundingLogic.ts` | Čistá logika navigace, interpolace mandaly, plynulý kubický přechod (`computeSmoothBlend`), časování závěrečné melodie (`getCompletionMelodySchedule`), URL parametrů a ukládání jazyka. |
 | `src/utils/groundingLogic.test.ts` | Jednotkové testy čisté logiky včetně `computeSmoothBlend`, palet bez bílé a závěrečné melodie (`node:test`). |
 | `src/utils/ambientFieldRenderer.ts` | Celoplošné světelné projekce, svatý prstenec světla, klidné světelné vlny, smítka se stopou a ozvěny šířící se z mandaly po celé ploše obrazovky. |
@@ -34,12 +36,14 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **
 | `src/components/NumberAnnouncement.tsx` | Plovoucí číslo v barvě aktuálního kroku, které při přechodu jemně přiletí a odletí. |
 | `src/components/MusicalKeysBar.tsx` | Pět průhledných skleněných kostek se zaoblenými rohy přímo v desce (`.glass-cube-key`), s vnitřním krystalovým rytím, barevnou září, neonovým okrajem a zamačknutím dovnitř. |
 | `src/components/PWAInstallButton.tsx` | Skleněné tlačítko (kostka) instalace PWA v horní liště bez obalového rámečku (v `standalone` se skryje, na iOS otevře návod). |
+| `src/components/PWAUpdatePrompt.tsx` | Klidná skleněná nabídka v dolní části obrazovky při detekci nové verze Service Workeru (`Aktualizovat` / `Později`). |
+| `src/components/UpdatesModal.tsx` | Skleněné dialogové okno verze, kontroly aktualizací a přehledu novinek (`APP_RELEASES`) v češtině i angličtině. |
 | `src/components/ExitOverlay.tsx` | Klidná skleněná obrazovka se skleněnou kostkou návratu, pokud prohlížeč zablokuje `window.close()`. |
 | `src/components/HeaderBar.tsx` | Bezrámečková horní lišta s větším ozdobným pětibarevným logem `AURAL` (`Cinzel Decorative`) vlevo nahoře a skleněnými kostkami pro PWA, hudbu a přepínač `CS / EN` vpravo. |
 | `src/components/StepMenuGrid.tsx` | Úvodní obrazovka přímo pod sklem bez rámečků navíc, s pěti hudebními kostkami a kostkami `Začít` / `Ukončit`. |
 | `src/components/StepPracticeView.tsx` | Krok s číslem ve větě, pěti hudebními kostkami a skleněnými kostkami `Zpět` / `Další` / `Dokončit` přímo na skle bez obalového rámečku. |
 | `src/components/CompletionView.tsx` | Závěrečná obrazovka s melodií na hudebních kostkách a skleněnými kostkami `Znovu` / `Ukončit` přímo na desce. |
-| `src/components/PipapFooter.tsx` | Bezrámečkový neonový animovaný odkaz `PIPAP : DEV` směřující na Facebook (`pipap.tvorba`). |
+| `src/components/PipapFooter.tsx` | Bezrámečkový neonový odkaz `PIPAP : DEV` (Facebook `pipap.tvorba`), odkaz na rozcestník (`https://314pap.github.io/pipap-tvorba/`) a tlačítko verze / novinek (`UpdatesModal` + `PWAUpdatePrompt`). |
 
 ## Hlavní proměnné (`src/App.tsx`)
 

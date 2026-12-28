@@ -34,7 +34,7 @@ export function ExitOverlay({ copy, onReturn }: ExitOverlayProps) {
             triggerPress('return');
             onReturn();
           }}
-          className="glass-cube-primary type-body font-semibold inline-flex items-center gap-[0.45em] px-[1.65em] py-[0.74em] min-h-[2.9rem] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+          className="glass-cube-primary glass-cube-action type-body font-semibold inline-flex items-center justify-center gap-[0.45em] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
         >
           <ArrowLeft className="relative z-10 w-[1em] h-[1em] shrink-0" aria-hidden="true" />
           <span className="relative z-10">{copy.returnButton}</span>

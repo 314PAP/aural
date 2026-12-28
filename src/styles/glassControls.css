@@ -5,7 +5,7 @@
   --cube-rgb: var(--theme-accent-rgb);
   position: relative;
   overflow: hidden;
-  border-radius: clamp(0.66rem, 1.4vw, 0.9rem);
+  border-radius: min(2.6vw, 14px);
   transform: translateY(0) scale(1);
   transition:
     transform 185ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -13,6 +13,17 @@
     border-color 220ms ease,
     color 220ms ease,
     background 220ms ease;
+}
+
+.glass-cube-header {
+  min-width: min(10.6vw, 10.6dvh, 2.75rem);
+  min-height: min(10.6vw, 10.6dvh, 2.75rem);
+  padding: min(1.4vw, 1dvh, 0.45rem) min(2.2vw, 2dvh, 0.85rem);
+}
+
+.glass-cube-action {
+  min-height: min(12vw, 10.8dvh, 3.15rem);
+  padding: min(2.6vw, 1.7dvh, 0.82rem) min(4.6vw, 4.4dvh, 1.9rem);
 }
 
 .glass-cube-btn {
@@ -47,9 +58,9 @@
 }
 
 .glass-cube-key {
-  width: clamp(3.2rem, 7vw, 4.65rem);
+  width: min(14.8vw, 11.2dvh, 4.75rem);
   aspect-ratio: 1 / 1;
-  border-radius: clamp(0.76rem, 1.78vw, 1.08rem);
+  border-radius: min(3.2vw, 2.2dvh, 1.08rem);
   border: 1.5px solid rgba(var(--cube-rgb), 0.82);
   background:
     radial-gradient(circle at 30% 26%, rgba(var(--cube-rgb), 0.24) 0%, transparent 50%),
@@ -61,6 +72,17 @@
     inset 0 0 20px rgba(var(--cube-rgb), 0.4),
     0 0 20px -2px rgba(var(--cube-rgb), 0.74),
     0 9px 20px -8px rgba(0, 0, 0, 0.62);
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .glass-cube-key {
+    width: min(8.6vw, 13.6dvh, 3.8rem);
+  }
+
+  .glass-cube-action {
+    min-height: min(11vw, 11.2dvh, 2.85rem);
+    padding: min(1.8dvh, 0.6rem) min(3.4vw, 1.45rem);
+  }
 }
 
 .glass-cube-key[data-active="true"],

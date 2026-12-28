@@ -30,10 +30,10 @@ export function StepPracticeView({
   return (
     <div
       key={step.id}
-      className="calm-appear w-full max-w-[min(100%,42rem)] mx-auto flex flex-col items-center text-center gap-[clamp(0.95rem,2.2vh,1.5rem)]"
+      className="calm-appear stage-controls"
     >
       <h1
-        className="type-step-sentence font-semibold"
+        className="type-step-sentence font-semibold max-w-[26ch]"
         style={{
           color: step.palette.textPrimary,
           textShadow: `0 0 28px rgba(${step.palette.accentRgb}, 0.36)`,
@@ -49,7 +49,7 @@ export function StepPracticeView({
         onPlayKey={onPlayKey}
       />
 
-      <div className="flex items-center justify-center gap-[clamp(0.7rem,2vw,1.15rem)]">
+      <div className="w-full flex flex-wrap items-center justify-center gap-[min(2.5vw,1.1rem)]">
         <button
           type="button"
           data-pressed={pressedKey === 'back' ? 'true' : 'false'}
@@ -57,7 +57,7 @@ export function StepPracticeView({
             triggerPress('back');
             onBack();
           }}
-          className="glass-cube-btn type-body font-medium inline-flex items-center gap-[0.45em] px-[1.45em] py-[0.76em] min-h-[2.95rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+          className="glass-cube-btn glass-cube-action type-body font-medium inline-flex items-center justify-center gap-[0.45em] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
           style={{ color: step.palette.textSecondary }}
         >
           <ArrowLeft className="relative z-10 w-[1em] h-[1em] shrink-0" aria-hidden="true" />
@@ -71,7 +71,7 @@ export function StepPracticeView({
             triggerPress('next');
             onNext();
           }}
-          className="glass-cube-primary type-body font-semibold inline-flex items-center gap-[0.5em] px-[1.85em] py-[0.76em] min-h-[2.95rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--theme-accent)]"
+          className="glass-cube-primary glass-cube-action type-body font-semibold inline-flex items-center justify-center gap-[0.5em] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--theme-accent)]"
         >
           <span className="relative z-10">{primaryLabel}</span>
           <ArrowRight className="relative z-10 w-[1.05em] h-[1.05em] shrink-0" aria-hidden="true" />
