@@ -14,7 +14,7 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **
 | `public/apple-touch-icon.png` | Ikona AURAL 180×180 PNG pro iOS Safari (přidání na plochu). |
 | `metadata.json` | Název a popis aplikace pro AI Studio. |
 | `README.md` | Návod ke spuštění a bezpečnému nasazení na GitHub Pages (pravidla pro úpravy v AI Studio). |
-| `vite.config.ts` | Konfigurace Vite s `base: '/uzemneni-54321/'` pro produkční build na GitHub Pages (a `/` při lokálním dev serveru) + `vite-plugin-pwa` (manifest, ikony, Workbox offline cache). |
+| `vite.config.ts` | Konfigurace Vite s `base: '/aural/'` pro produkční build na GitHub Pages (a `/` při lokálním dev serveru) + `vite-plugin-pwa` (manifest, ikony, Workbox offline cache). |
 | `.github/workflows/deploy.yml` | GitHub Actions workflow pro automatický build (`dist`) a nasazení na GitHub Pages při každém pushi do `main`. |
 | `src/index.css` | Tailwind v4, import `src/styles/glassControls.css`, jednolitá souvislá skleněná deska s projekcí barev mandaly a pozadí (`.under-glass-pane`, `.over-glass-glaze`), dvouvrstvá protiběžná rotace posvátné geometrie (`.sacred-orbit-slow`, `.sacred-orbit-counter`), plynoucí barevné tvary (`.aurora-blob-*`), modální sklo (`.glass-sheet-dialog`), bezrámečkový neonový odkaz (`.pipap-dev-neon`), typografie `clamp()`, bezpečná zóna notch (`.safe-shell`). |
 | `src/styles/glassControls.css` | Skleněné kostky přímo v desce (`.glass-cube-btn`, `.glass-cube-primary`, `.glass-cube-key`) — hranaté se zaoblenými rohy, průhledné, vnitřní barevná záře, zkosené lomové hrany, neonový okraj, zamačknutí dovnitř a návrat (`glass-cube-rebound`). |
@@ -55,11 +55,12 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **
 
 ## Nasazení na GitHub Pages (NEMĚNIT bez důvodu)
 
-Veřejná adresa: **https://314pap.github.io/uzemneni-54321/**
+Repozitář: **314PAP/aural**  
+Veřejná adresa: **https://314pap.github.io/aural/**
 
 Aby budoucí úpravy a push z AI Studio nerozbily nasazení, dodržuj tyto pevné zásady:
 
-1. **`vite.config.ts` — `base` pro build:** ponechat `basePath = command === 'serve' ? '/' : '/uzemneni-54321/'` jak pro Vite `base`, tak pro `VitePWA` (`base`, `id`, `start_url`, `scope`, `navigateFallback`). Bez prefixu `/uzemneni-54321/` se na GitHub Pages nenačtou JS/CSS soubory ani PWA manifest a zobrazí se bílá stránka.
+1. **`vite.config.ts` — `base` pro build:** ponechat `basePath = command === 'serve' ? '/' : '/aural/'` jak pro Vite `base`, tak pro `VitePWA` (`base`, `id`, `start_url`, `scope`, `navigateFallback`). Bez prefixu `/aural/` se na GitHub Pages nenačtou JS/CSS soubory ani PWA manifest a zobrazí se bílá stránka.
 2. **`.github/workflows/deploy.yml` — automatický build a deploy:** neměnit ani nemazat bez důvodu. Workflow při každém pushi do větve `main` spustí `npm install`, `npm run build`, vytvoří `dist/.nojekyll` a nasadí složku `dist` na GitHub Pages. Používá `npm install` (nikoli `npm ci`, protože v repozitáři není `package-lock.json`).
 3. **`package.json` — kompatibilita `esbuild`, `vite@8` a `vite-plugin-pwa@2`:** držet `esbuild` na `^0.27.0` (vyžaduje `vite@8` jako peerOptional `^0.27.0 || ^0.28.0` i `tsx@4.21.0` jako `~0.27.0`), aby `npm install` v CI prošel čistě bez `--force` a bez `--legacy-peer-deps`.
 4. **Cesty k souborům:** nevkládat pevné kořenové cesty `/assets/...` ani `/src/...` — veškeré assety importovat přes ES moduly nebo v `index.html` přes `%BASE_URL%`; ikony v PWA manifestu zapisovat relativně (`pwa-192x192.png`, `pwa-512x512.png`, `pwa-maskable-512x512.png`).

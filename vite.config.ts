@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(({command}) => {
-  const basePath = command === 'serve' ? '/' : '/uzemneni-54321/';
+  const basePath = command === 'serve' ? '/' : '/aural/';
   return {
     base: basePath,
     plugins: [
