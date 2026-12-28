@@ -1,5 +1,6 @@
 import { Volume2, VolumeX } from 'lucide-react';
 import type { Locale, UiCopy } from '../data/groundingTypes';
+import { usePressPulse } from '../hooks/usePressPulse';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderBarProps {
@@ -19,28 +20,39 @@ export function HeaderBar({
   onSelectLocale,
   onGoHome,
 }: HeaderBarProps) {
+  const { pressedKey, triggerPress } = usePressPulse(280);
+
   return (
     <header className="w-full max-w-[min(100%,72rem)] mx-auto flex items-center justify-between gap-3">
       <button
         type="button"
-        onClick={onGoHome}
-        className="type-brand font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent)] transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)] rounded-sm"
-        style={{ textShadow: '0 0 18px rgba(var(--theme-accent-rgb), 0.35)' }}
+        data-pressed={pressedKey === 'brand' ? 'true' : 'false'}
+        onClick={() => {
+          triggerPress('brand');
+          onGoHome();
+        }}
+        className="liquid-btn-plain type-brand font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent)] transition-all duration-200 active:translate-y-[2px] active:scale-[0.96] px-[0.15em] py-[0.25em] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
+        style={{ textShadow: '0 0 18px rgba(var(--theme-accent-rgb), 0.48)' }}
       >
         {copy.brandTitle}
       </button>
 
-      <div className="flex items-center gap-[clamp(0.35rem,1vw,0.75rem)] shrink-0">
+      <div className="glass-topbar-dock flex items-center gap-[0.35rem] p-[0.28rem] shrink-0">
         <PWAInstallButton copy={copy} />
 
         <button
           type="button"
+          data-pressed={pressedKey === 'music' ? 'true' : 'false'}
           aria-pressed={musicEnabled}
           aria-label={copy.musicToggleAria}
-          onClick={onToggleMusic}
-          className="liquid-btn-glass type-meta inline-flex items-center gap-[0.4em] px-[0.78em] py-[0.5em] min-h-[2.6rem] rounded-full whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+          onClick={() => {
+            triggerPress('music');
+            onToggleMusic();
+          }}
+          className="liquid-btn-glass type-meta inline-flex items-center gap-[0.4em] px-[0.75em] py-[0.44em] min-h-[2.3rem] rounded-full whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
           style={{
-            color: musicEnabled ? 'var(--theme-text)' : 'var(--theme-text-muted)',
+            color: musicEnabled ? 'var(--theme-text)' : 'var(--theme-text-soft)',
+            opacity: musicEnabled ? 1 : 0.84,
           }}
         >
           {musicEnabled ? (
@@ -56,7 +68,7 @@ export function HeaderBar({
         <div
           role="group"
           aria-label={copy.langSwitchAria}
-          className="liquid-btn-glass inline-flex items-center p-[0.2em] rounded-full shrink-0"
+          className="inline-flex items-center gap-[0.15rem] shrink-0"
         >
           {(['cs', 'en'] as const).map((lang) => {
             const active = locale === lang;
@@ -64,17 +76,24 @@ export function HeaderBar({
               <button
                 key={lang}
                 type="button"
+                data-pressed={pressedKey === `lang-${lang}` ? 'true' : 'false'}
                 aria-pressed={active}
-                onClick={() => onSelectLocale(lang)}
-                className="relative z-10 type-meta font-semibold uppercase px-[0.65em] py-[0.35em] min-h-[2.15rem] min-w-[2.4rem] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-accent)]"
+                onClick={() => {
+                  triggerPress(`lang-${lang}`);
+                  onSelectLocale(lang);
+                }}
+                className="liquid-btn-glass relative z-10 type-meta font-semibold uppercase px-[0.62em] py-[0.35em] min-h-[2.3rem] min-w-[2.45rem] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-accent)]"
                 style={{
                   color: active ? 'var(--theme-text)' : 'var(--theme-text-muted)',
+                  borderColor: active
+                    ? 'rgba(var(--theme-accent-rgb), 0.56)'
+                    : 'rgba(var(--theme-accent-rgb), 0.14)',
+                  boxShadow: active
+                    ? 'inset 0 2px 5px rgba(0, 0, 0, 0.52), 0 0 14px -4px rgba(var(--theme-accent-rgb), 0.56)'
+                    : 'none',
                   background: active
                     ? 'linear-gradient(160deg, rgba(2, 8, 18, 0.36), rgba(var(--theme-accent-rgb), 0.28))'
                     : 'transparent',
-                  boxShadow: active
-                    ? 'inset 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.45)'
-                    : 'none',
                 }}
               >
                 {lang.toUpperCase()}

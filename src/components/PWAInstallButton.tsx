@@ -1,6 +1,7 @@
 import { Download } from 'lucide-react';
 import { useState } from 'react';
 import type { UiCopy } from '../data/groundingTypes';
+import { usePressPulse } from '../hooks/usePressPulse';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
@@ -10,6 +11,7 @@ interface PWAInstallButtonProps {
 export function PWAInstallButton({ copy }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+  const { pressedKey, triggerPress } = usePressPulse(280);
 
   if (isInstalled || (!isInstallable && !isIOS)) {
     return null;
@@ -19,9 +21,13 @@ export function PWAInstallButton({ copy }: PWAInstallButtonProps) {
     return (
       <button
         type="button"
-        onClick={() => void install()}
+        data-pressed={pressedKey === 'install' ? 'true' : 'false'}
+        onClick={() => {
+          triggerPress('install');
+          void install();
+        }}
         aria-label={copy.installAria}
-        className="liquid-btn-glass type-meta inline-flex items-center gap-[0.4em] px-[0.78em] py-[0.5em] min-h-[2.6rem] rounded-full text-[var(--theme-text)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+        className="liquid-btn-glass type-meta inline-flex items-center gap-[0.4em] px-[0.78em] py-[0.44em] min-h-[2.3rem] rounded-full text-[var(--theme-text)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
       >
         <Download className="relative z-10 w-[1em] h-[1em] shrink-0" aria-hidden="true" />
         <span className="relative z-10 hidden sm:inline">{copy.installLabel}</span>
@@ -33,9 +39,13 @@ export function PWAInstallButton({ copy }: PWAInstallButtonProps) {
     <>
       <button
         type="button"
-        onClick={() => setShowIOSGuide(true)}
+        data-pressed={pressedKey === 'install-ios' ? 'true' : 'false'}
+        onClick={() => {
+          triggerPress('install-ios');
+          setShowIOSGuide(true);
+        }}
         aria-label={copy.installAria}
-        className="liquid-btn-glass type-meta inline-flex items-center gap-[0.4em] px-[0.78em] py-[0.5em] min-h-[2.6rem] rounded-full text-[var(--theme-text)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+        className="liquid-btn-glass type-meta inline-flex items-center gap-[0.4em] px-[0.78em] py-[0.44em] min-h-[2.3rem] rounded-full text-[var(--theme-text)] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
       >
         <Download className="relative z-10 w-[1em] h-[1em] shrink-0" aria-hidden="true" />
         <span className="relative z-10 hidden sm:inline">{copy.installLabel}</span>

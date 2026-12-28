@@ -97,6 +97,11 @@ export function interpolateMandala(
   };
 }
 
+export function computeSmoothBlend(progress: number): number {
+  const t = Math.max(0, Math.min(1, progress));
+  return t * t * (3 - 2 * t);
+}
+
 export function readStoredLocale(storage: Pick<Storage, 'getItem'> | null): Locale {
   if (!storage) {
     return 'cs';

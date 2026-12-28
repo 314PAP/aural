@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { getMandalaConfigForState } from '../data/groundingSteps';
 import type { MandalaConfig, MandalaStateId } from '../data/groundingTypes';
-import { interpolateMandala } from '../utils/groundingLogic';
-import { drawMandalaFrame, type NoteRipple } from '../utils/mandalaRenderer';
+import { drawAmbientFieldFrame, type NoteRipple } from '../utils/ambientFieldRenderer';
+import { computeSmoothBlend, interpolateMandala } from '../utils/groundingLogic';
+import { drawMandalaFrame } from '../utils/mandalaRenderer';
 
 export interface RippleSignal {
   seq: number;
@@ -26,14 +27,38 @@ export function MandalaStage({
 }: MandalaStageProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const frameRef = useRef<HTMLButtonElement | null>(null);
-  const targetConfigRef = useRef<MandalaConfig>(getMandalaConfigForState(stateId));
-  const currentConfigRef = useRef<MandalaConfig>({ ...targetConfigRef.current });
+
+  const initialConfig = getMandalaConfigForState(stateId);
+  const fromConfigRef = useRef<MandalaConfig>(initialConfig);
+  const toConfigRef = useRef<MandalaConfig>(initialConfig);
+  const colorConfigRef = useRef<MandalaConfig>({ ...initialConfig });
+  const transitionElapsedRef = useRef(1);
   const ripplesRef = useRef<NoteRipple[]>([]);
   const elapsedRef = useRef(0);
   const lastSeqRef = useRef(0);
+  const anchorRef = useRef({ cx: 200, cy: 200, size: 240 });
 
   useEffect(() => {
-    targetConfigRef.current = getMandalaConfigForState(stateId);
+    const nextConfig = getMandalaConfigForState(stateId);
+    if (toConfigRef.current === nextConfig) {
+      return;
+    }
+    fromConfigRef.current = toConfigRef.current;
+    toConfigRef.current = nextConfig;
+    transitionElapsedRef.current = 0;
+  }, [stateId]);
+
+  useLayoutEffect(() => {
+    const container = frameRef.current;
+    if (!container) {
+      return;
+    }
+    const rect = container.getBoundingClientRect();
+    anchorRef.current = {
+      cx: rect.left + rect.width * 0.5,
+      cy: rect.top + rect.height * 0.5,
+      size: Math.max(120, Math.min(rect.width, rect.height)),
+    };
   }, [stateId]);
 
   useEffect(() => {
@@ -62,60 +87,95 @@ export function MandalaStage({
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let prefersReduced = motionQuery.matches;
     let rafId = 0;
-    let width = 0;
-    let height = 0;
+    let viewW = 1;
+    let viewH = 1;
     let lastNow = performance.now();
     let rotPrimary = 0;
     let rotSecondary = 0;
 
-    const syncCanvasSize = () => {
-      const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+    const syncGeometry = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      viewW = Math.max(1, window.innerWidth);
+      viewH = Math.max(1, window.innerHeight);
+      canvas.width = Math.round(viewW * dpr);
+      canvas.height = Math.round(viewH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const rect = container.getBoundingClientRect();
+      anchorRef.current = {
+        cx: rect.left + rect.width * 0.5,
+        cy: rect.top + rect.height * 0.5,
+        size: Math.max(120, Math.min(rect.width, rect.height)),
+      };
+
       if (prefersReduced) {
-        drawMandalaFrame(ctx, width, height, targetConfigRef.current, 0, 0, 0, []);
+        ctx.clearRect(0, 0, viewW, viewH);
+        const { cx, cy, size } = anchorRef.current;
+        drawAmbientFieldFrame(ctx, viewW, viewH, cx, cy, size * 0.45, toConfigRef.current, 0, []);
+        drawMandalaFrame(ctx, cx, cy, size, toConfigRef.current, toConfigRef.current, toConfigRef.current, 1, 0, 0, 0);
       }
     };
 
-    syncCanvasSize();
-    const observer = new ResizeObserver(syncCanvasSize);
+    syncGeometry();
+    const observer = new ResizeObserver(syncGeometry);
     observer.observe(container);
+    window.addEventListener('resize', syncGeometry);
 
     const renderLoop = (now: number) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
       lastNow = now;
       elapsedRef.current += dt;
 
-      const morphRate = 1 - Math.exp(-dt * 2.2);
-      currentConfigRef.current = interpolateMandala(
-        currentConfigRef.current,
-        targetConfigRef.current,
-        morphRate,
+      if (transitionElapsedRef.current < 1) {
+        transitionElapsedRef.current = Math.min(1, transitionElapsedRef.current + dt / 1.05);
+      }
+      const blendProgress = computeSmoothBlend(transitionElapsedRef.current);
+
+      const colorLerp = 1 - Math.exp(-dt * 3.1);
+      colorConfigRef.current = interpolateMandala(
+        colorConfigRef.current,
+        toConfigRef.current,
+        colorLerp,
       );
 
-      const speed = currentConfigRef.current.spinSpeed;
+      const speed = colorConfigRef.current.spinSpeed;
       rotPrimary += dt * speed;
       rotSecondary -= dt * speed * 0.68;
 
       if (ripplesRef.current.length > 0) {
         ripplesRef.current = ripplesRef.current.filter(
-          (ripple) => elapsedRef.current - ripple.bornAt <= 2.3,
+          (ripple) => elapsedRef.current - ripple.bornAt <= 2.9,
         );
       }
 
+      ctx.clearRect(0, 0, viewW, viewH);
+      const { cx, cy, size } = anchorRef.current;
+      const outerR = size * colorConfigRef.current.outerRadiusRatio * 1.06;
+
+      drawAmbientFieldFrame(
+        ctx,
+        viewW,
+        viewH,
+        cx,
+        cy,
+        outerR,
+        colorConfigRef.current,
+        elapsedRef.current,
+        ripplesRef.current,
+      );
+
       drawMandalaFrame(
         ctx,
-        width,
-        height,
-        currentConfigRef.current,
+        cx,
+        cy,
+        size,
+        fromConfigRef.current,
+        toConfigRef.current,
+        colorConfigRef.current,
+        blendProgress,
         rotPrimary,
         rotSecondary,
         elapsedRef.current,
-        ripplesRef.current,
       );
 
       rafId = window.requestAnimationFrame(renderLoop);
@@ -124,9 +184,8 @@ export function MandalaStage({
     const handleMotionChange = (event: MediaQueryListEvent) => {
       prefersReduced = event.matches;
       window.cancelAnimationFrame(rafId);
-      if (prefersReduced) {
-        drawMandalaFrame(ctx, width, height, targetConfigRef.current, 0, 0, 0, []);
-      } else {
+      syncGeometry();
+      if (!prefersReduced) {
         lastNow = performance.now();
         rafId = window.requestAnimationFrame(renderLoop);
       }
@@ -134,37 +193,37 @@ export function MandalaStage({
 
     motionQuery.addEventListener('change', handleMotionChange);
 
-    if (prefersReduced) {
-      drawMandalaFrame(ctx, width, height, targetConfigRef.current, 0, 0, 0, []);
-    } else {
+    if (!prefersReduced) {
       rafId = window.requestAnimationFrame(renderLoop);
     }
 
     return () => {
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
+      window.removeEventListener('resize', syncGeometry);
       motionQuery.removeEventListener('change', handleMotionChange);
     };
   }, []);
 
   return (
-    <button
-      ref={frameRef}
-      type="button"
-      onClick={onActivate}
-      aria-label={ariaLabel}
-      data-testid="mandala-stage"
-      data-mandala-state={stateId}
-      className="mandala-frame relative overflow-visible flex items-center justify-center cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-offset-6 rounded-2xl shrink-0"
-      style={{
-        outlineColor: accentHex,
-      }}
-    >
+    <>
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="w-full h-full block pointer-events-none"
+        className="fixed inset-0 w-full h-full pointer-events-none z-[1]"
       />
-    </button>
+      <button
+        ref={frameRef}
+        type="button"
+        onClick={onActivate}
+        aria-label={ariaLabel}
+        data-testid="mandala-stage"
+        data-mandala-state={stateId}
+        className="mandala-frame relative overflow-visible flex items-center justify-center cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-offset-6 rounded-2xl shrink-0"
+        style={{
+          outlineColor: accentHex,
+        }}
+      />
+    </>
   );
 }

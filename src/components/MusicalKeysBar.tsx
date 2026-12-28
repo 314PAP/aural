@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react';
 import { GROUNDING_STEPS } from '../data/groundingSteps';
 import type { GroundingStepConfig, Locale } from '../data/groundingTypes';
+import { usePressPulse } from '../hooks/usePressPulse';
 
 interface MusicalKeysBarProps {
   locale: Locale;
@@ -19,6 +21,8 @@ export function MusicalKeysBar({
   groupAriaLabel,
   onPlayKey,
 }: MusicalKeysBarProps) {
+  const { pressedKey, triggerPress } = usePressPulse(300);
+
   return (
     <div
       role="group"
@@ -37,12 +41,16 @@ export function MusicalKeysBar({
         const meniscusId = `liquid-meniscus-${step.id}`;
 
         return (
-          <div key={step.id} className="oct-well relative shrink-0">
+          <div
+            key={step.id}
+            className="oct-well relative shrink-0"
+            style={{ '--oct-rgb': accentRgb } as CSSProperties}
+          >
             <span
               aria-hidden="true"
-              className="oct-glow-breath pointer-events-none absolute inset-[2%] rounded-full"
+              className="oct-glow-breath pointer-events-none absolute -inset-[8%] rounded-full"
               style={{
-                background: `radial-gradient(circle, rgba(${accentRgb}, ${isLit ? 0.56 : 0.34}) 0%, rgba(${accentRgb}, 0.1) 48%, transparent 72%)`,
+                background: `radial-gradient(circle, rgba(${accentRgb}, ${isLit ? 0.84 : 0.62}) 0%, rgba(${accentRgb}, 0.24) 48%, transparent 76%)`,
                 animationDelay: `${index * -1.3}s`,
               }}
             />
@@ -50,15 +58,19 @@ export function MusicalKeysBar({
               type="button"
               data-active={isActive ? 'true' : 'false'}
               data-playing={isPlaying ? 'true' : 'false'}
+              data-pressed={pressedKey === step.id ? 'true' : 'false'}
               aria-current={isActive ? 'step' : undefined}
               aria-label={`${step.count} ${step.shortLabel[locale]}`}
-              onClick={() => onPlayKey(index)}
+              onClick={() => {
+                triggerPress(step.id);
+                onPlayKey(index);
+              }}
               className="oct-liquid-btn relative z-10 cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-2 focus-visible:outline-offset-2"
               style={{
                 outlineColor: accentHex,
                 filter: isLit
-                  ? `drop-shadow(0 0 10px rgba(${accentRgb}, 0.6))`
-                  : `drop-shadow(0 2px 6px rgba(0, 0, 0, 0.58))`,
+                  ? `drop-shadow(0 0 16px rgba(${accentRgb}, 0.86))`
+                  : `drop-shadow(0 0 10px rgba(${accentRgb}, 0.58)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5))`,
               }}
             >
             <svg

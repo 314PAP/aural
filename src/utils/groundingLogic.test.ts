@@ -3,6 +3,7 @@ import test from 'node:test';
 import { getMandalaConfigForState, GROUNDING_STEPS } from '../data/groundingSteps';
 import {
   COMPLETION_MELODY_INDICES,
+  computeSmoothBlend,
   getCompletionMelodySchedule,
   getNextDestination,
   getPreviousDestination,
@@ -42,6 +43,10 @@ test('mandala interpolation morphs smoothly between states without overshoot', (
   assert.equal(mid.accentAltRgb[1], (see.accentAltRgb[1] + taste.accentAltRgb[1]) / 2);
   assert.equal(mid.deepRgb[2], (see.deepRgb[2] + taste.deepRgb[2]) / 2);
   assert.equal(mid.spinSpeed, (see.spinSpeed + taste.spinSpeed) / 2);
+  assert.equal(computeSmoothBlend(-1), 0);
+  assert.equal(computeSmoothBlend(0.5), 0.5);
+  assert.ok(computeSmoothBlend(0.25) < 0.25);
+  assert.equal(computeSmoothBlend(2), 1);
 });
 
 test('all mandala states avoid white RGB values and offer multi-shade depth', () => {

@@ -1,14 +1,48 @@
-/* Tlačítka zapuštěná přímo do skleněné desky — při stisku se zamačkávají dovnitř */
+/* Zapuštěný minimalistický skleněný ovládací panel a tlačítka v desce */
+.glass-control-dock {
+  position: relative;
+  border-radius: 1.75rem;
+  background: linear-gradient(
+    162deg,
+    rgba(2, 8, 18, 0.44) 0%,
+    rgba(var(--theme-accent-rgb), 0.08) 48%,
+    rgba(2, 6, 15, 0.52) 100%
+  );
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.28);
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.54),
+    inset 0 1px 0 rgba(var(--theme-accent-rgb), 0.3),
+    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.16),
+    0 14px 40px -18px rgba(var(--theme-accent-rgb), 0.42);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.glass-topbar-dock {
+  border-radius: 9999px;
+  background: linear-gradient(
+    158deg,
+    rgba(2, 8, 18, 0.5) 0%,
+    rgba(var(--theme-accent-rgb), 0.09) 100%
+  );
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.26);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.56),
+    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.22),
+    0 6px 24px -12px rgba(var(--theme-accent-rgb), 0.38);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Tlačítka přímo v desce — svítí barvou kroku, při stisku se kliknou dovnitř a vrátí */
 .liquid-btn-primary,
 .liquid-btn-glass {
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(14px) saturate(145%);
-  -webkit-backdrop-filter: blur(14px) saturate(145%);
   transform: translateY(0) scale(1);
   transition:
     transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 210ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms ease,
     color 220ms ease,
     background 220ms ease;
@@ -18,37 +52,36 @@
   color: var(--theme-text);
   background: linear-gradient(
     162deg,
-    rgba(2, 8, 18, 0.42) 0%,
-    rgba(var(--theme-accent-rgb), 0.2) 52%,
-    rgba(var(--theme-accent-rgb), 0.32) 100%
+    rgba(4, 14, 28, 0.36) 0%,
+    rgba(var(--theme-accent-rgb), 0.24) 52%,
+    rgba(var(--theme-accent-rgb), 0.38) 100%
   );
-  border: 1px solid rgba(var(--theme-accent-rgb), 0.44);
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.56);
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.56),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.55),
-    0 1px 0 rgba(var(--theme-accent-rgb), 0.24),
-    0 0 0 2px rgba(2, 6, 14, 0.36),
-    0 8px 22px -12px rgba(var(--theme-accent-rgb), 0.55);
-  text-shadow: 0 0 12px rgba(var(--theme-accent-rgb), 0.46);
-  animation: primary-glass-glow 6.8s ease-in-out infinite;
+    inset 0 2px 6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(var(--theme-accent-rgb), 0.42),
+    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.62),
+    0 0 18px -4px rgba(var(--theme-accent-rgb), 0.56),
+    0 1px 0 rgba(var(--theme-accent-rgb), 0.28);
+  text-shadow: 0 0 14px rgba(var(--theme-accent-rgb), 0.56);
+  animation: primary-glass-glow 6.4s ease-in-out infinite;
 }
 
 .liquid-btn-glass {
   background: linear-gradient(
-    166deg,
-    rgba(2, 6, 14, 0.48) 0%,
-    rgba(6, 14, 26, 0.32) 56%,
-    rgba(var(--theme-accent-rgb), 0.09) 100%
+    165deg,
+    rgba(3, 9, 20, 0.46) 0%,
+    rgba(6, 16, 30, 0.28) 54%,
+    rgba(var(--theme-accent-rgb), 0.14) 100%
   );
-  border: 1px solid rgba(var(--theme-accent-rgb), 0.22);
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.3);
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.58),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.22),
-    0 1px 0 rgba(var(--theme-accent-rgb), 0.12),
-    0 0 0 1.5px rgba(2, 5, 12, 0.34);
+    inset 0 2px 5px rgba(0, 0, 0, 0.54),
+    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.28),
+    0 0 14px -5px rgba(var(--theme-accent-rgb), 0.36),
+    0 1px 0 rgba(var(--theme-accent-rgb), 0.16);
 }
 
-/* Skleněný odlesk při přejetí kurzorem */
 .liquid-btn-primary::before,
 .liquid-btn-glass::before {
   content: "";
@@ -59,7 +92,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(var(--theme-accent-rgb), 0.28) 50%,
+    rgba(var(--theme-accent-rgb), 0.32) 50%,
     transparent 100%
   );
   pointer-events: none;
@@ -73,41 +106,59 @@
 }
 
 .liquid-btn-primary:hover {
-  border-color: rgba(var(--theme-accent-rgb), 0.68);
+  border-color: rgba(var(--theme-accent-rgb), 0.78);
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.48),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.72),
-    0 1px 0 rgba(var(--theme-accent-rgb), 0.34),
-    0 0 0 2px rgba(2, 6, 14, 0.4),
-    0 10px 28px -10px rgba(var(--theme-accent-rgb), 0.68);
+    inset 0 2px 5px rgba(0, 0, 0, 0.44),
+    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.8),
+    0 0 24px -2px rgba(var(--theme-accent-rgb), 0.74),
+    0 1px 0 rgba(var(--theme-accent-rgb), 0.36);
 }
 
 .liquid-btn-glass:hover {
-  border-color: rgba(var(--theme-accent-rgb), 0.42);
+  border-color: rgba(var(--theme-accent-rgb), 0.52);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.48),
+    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.42),
+    0 0 18px -3px rgba(var(--theme-accent-rgb), 0.52);
 }
 
-/* Zamačknutí tlačítka dovnitř do skla */
+/* Reakce na kliknutí: ponoří se dovnitř do desky a plynule se vrátí */
+@keyframes glass-click-rebound {
+  0% { transform: translateY(0) scale(1); }
+  36% {
+    transform: translateY(3px) scale(0.94);
+    box-shadow:
+      inset 0 6px 14px rgba(0, 0, 0, 0.88),
+      inset 0 1px 3px rgba(0, 0, 0, 0.82),
+      0 0 22px -2px rgba(var(--theme-accent-rgb), 0.72);
+  }
+  100% { transform: translateY(0) scale(1); }
+}
+
 .liquid-btn-primary:active,
-.liquid-btn-glass:active,
-.liquid-btn-primary[data-pressed="true"],
-.liquid-btn-glass[data-pressed="true"] {
-  transform: translateY(2.5px) scale(0.955);
-  transition-duration: 90ms;
+.liquid-btn-glass:active {
+  transform: translateY(3px) scale(0.945);
+  transition-duration: 75ms;
   animation: none;
   box-shadow:
-    inset 0 5px 12px rgba(0, 0, 0, 0.82),
-    inset 0 1px 3px rgba(0, 0, 0, 0.76),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.14),
-    0 0 0 2px rgba(1, 4, 10, 0.56);
+    inset 0 6px 14px rgba(0, 0, 0, 0.86),
+    inset 0 1px 3px rgba(0, 0, 0, 0.8),
+    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.16),
+    0 0 18px -2px rgba(var(--theme-accent-rgb), 0.6);
 }
 
-/* Osmiúhelníková hudební tlačítka usazená do vyfrézovaných prohlubní ve skle */
+.liquid-btn-primary[data-pressed="true"],
+.liquid-btn-glass[data-pressed="true"] {
+  animation: glass-click-rebound 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Osmiúhelníková hudební tlačítka zasazená v desce — svítí svými vlastními barvami */
 .oct-stage {
   perspective: 760px;
 }
 
 .oct-well {
-  width: clamp(3.35rem, 7.2vw, 4.9rem);
+  width: clamp(3.15rem, 6.9vw, 4.65rem);
   aspect-ratio: 1 / 1;
   position: relative;
   display: flex;
@@ -116,14 +167,14 @@
   clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
   background: linear-gradient(
     162deg,
-    rgba(1, 6, 14, 0.56) 0%,
-    rgba(4, 14, 28, 0.24) 55%,
-    rgba(var(--theme-accent-rgb), 0.14) 100%
+    rgba(2, 10, 22, 0.36) 0%,
+    rgba(4, 16, 32, 0.18) 54%,
+    rgba(var(--oct-rgb, var(--theme-accent-rgb)), 0.24) 100%
   );
   box-shadow:
-    inset 0 3px 8px rgba(0, 0, 0, 0.72),
-    inset 0 -1.5px 2px rgba(var(--theme-accent-rgb), 0.26);
-  padding: 3.5%;
+    inset 0 2.5px 7px rgba(0, 0, 0, 0.62),
+    inset 0 -1.5px 4px rgba(var(--oct-rgb, var(--theme-accent-rgb)), 0.44);
+  padding: 3%;
 }
 
 .oct-liquid-btn {
@@ -131,7 +182,7 @@
   height: 100%;
   transform: translateY(0) scale(1);
   transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
     filter 240ms ease;
 }
 
@@ -145,58 +196,57 @@
   100% { transform: translateX(132px) rotate(28deg); }
 }
 
+@keyframes oct-click-rebound {
+  0% { transform: translateY(0) scale(1); }
+  38% { transform: translateY(3.5px) scale(0.88); }
+  100% { transform: translateY(0) scale(1); }
+}
+
 .oct-liquid-btn:hover {
-  transform: translateY(-0.5px) scale(0.99);
+  transform: translateY(-0.5px) scale(1.01);
 }
 
 .oct-liquid-btn:hover .oct-sheen-bar {
   animation: oct-sheen-glide 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Skutečné zamačknutí osmiúhelníku dovnitř do jamky ve skle */
 .oct-liquid-btn:active {
-  transform: translateY(3px) scale(0.89);
-  transition-duration: 85ms;
+  transform: translateY(3.5px) scale(0.88);
+  transition-duration: 75ms;
 }
 
-.oct-liquid-btn[data-active="true"] {
-  transform: translateY(1.5px) scale(0.95);
-}
-
+.oct-liquid-btn[data-pressed="true"],
 .oct-liquid-btn[data-playing="true"] {
-  transform: translateY(3px) scale(0.9);
+  animation: oct-click-rebound 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.oct-liquid-btn[data-playing="true"] .oct-sheen-bar {
-  animation: oct-sheen-glide 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.oct-liquid-btn[data-playing="true"] .oct-sheen-bar,
+.oct-liquid-btn[data-pressed="true"] .oct-sheen-bar {
+  animation: oct-sheen-glide 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Jemný barevný dech světla tlačítek (pomalé, plynulé, bez blikání) */
+/* Pomalé svícení osmiúhelníků jejich vlastními barvami */
 @keyframes oct-glow-breath {
-  0%, 100% { opacity: 0.34; }
-  50% { opacity: 0.86; }
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 0.98; }
 }
 
 .oct-glow-breath {
-  animation: oct-glow-breath 6.2s ease-in-out infinite;
+  animation: oct-glow-breath 6s ease-in-out infinite;
 }
 
 @keyframes primary-glass-glow {
   0%, 100% {
     box-shadow:
-      inset 0 2px 5px rgba(0, 0, 0, 0.56),
-      inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.48),
-      0 1px 0 rgba(var(--theme-accent-rgb), 0.2),
-      0 0 0 2px rgba(2, 6, 14, 0.36),
-      0 8px 20px -12px rgba(var(--theme-accent-rgb), 0.42);
+      inset 0 2px 6px rgba(0, 0, 0, 0.5),
+      inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.54),
+      0 0 16px -4px rgba(var(--theme-accent-rgb), 0.46);
   }
   50% {
     box-shadow:
-      inset 0 2px 5px rgba(0, 0, 0, 0.52),
-      inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.72),
-      0 1px 0 rgba(var(--theme-accent-rgb), 0.3),
-      0 0 0 2px rgba(2, 6, 14, 0.36),
-      0 10px 28px -10px rgba(var(--theme-accent-rgb), 0.7);
+      inset 0 2px 6px rgba(0, 0, 0, 0.46),
+      inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.78),
+      0 0 24px -2px rgba(var(--theme-accent-rgb), 0.74);
   }
 }
 
@@ -204,7 +254,8 @@
   .oct-liquid-btn,
   .oct-sheen-bar,
   .oct-glow-breath,
-  .liquid-btn-primary {
+  .liquid-btn-primary,
+  .liquid-btn-glass {
     animation: none;
   }
 
