@@ -290,7 +290,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     footerLinkAria: 'Otevřít odkaz PIPAP : DEV',
     swUpdatePromptText: 'K dispozici je nová verze aplikace AURAL.',
     swUpdateNowButton: 'Aktualizovat',
-    swUpdateLaterButton: 'Později',
   },
   en: {
     brandTitle: 'AURAL',
@@ -321,6 +320,5 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     footerLinkAria: 'Open PIPAP : DEV link',
     swUpdatePromptText: 'A new version of AURAL is available.',
     swUpdateNowButton: 'Update',
-    swUpdateLaterButton: 'Later',
   },
 };

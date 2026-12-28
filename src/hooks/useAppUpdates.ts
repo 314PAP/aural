@@ -7,7 +7,7 @@ export function useAppUpdates() {
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
 
   const {
-    needRefresh: [needRefresh, setNeedRefresh],
+    needRefresh: [needRefresh],
     updateServiceWorker,
   } = useRegisterSW({
     onRegisteredSW(_swUrl, registration) {
@@ -43,13 +43,8 @@ export function useAppUpdates() {
     await updateServiceWorker(true);
   }, [updateServiceWorker]);
 
-  const dismissRefresh = useCallback(() => {
-    setNeedRefresh(false);
-  }, [setNeedRefresh]);
-
   return {
     needRefresh,
     applyUpdate,
-    dismissRefresh,
   };
 }

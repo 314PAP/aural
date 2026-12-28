@@ -79,5 +79,4 @@ export interface UiCopy {
   footerLinkAria: string;
   swUpdatePromptText: string;
   swUpdateNowButton: string;
-  swUpdateLaterButton: string;
 }

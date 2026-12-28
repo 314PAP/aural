@@ -35,13 +35,13 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **
 | `src/components/NumberAnnouncement.tsx` | Plovoucí číslo v barvě aktuálního kroku, které při přechodu jemně přiletí a odletí. |
 | `src/components/MusicalKeysBar.tsx` | Pět průhledných skleněných kostek v responzivní mřížce `grid-cols-5` přímo v desce (`.glass-cube-key`), s vnitřním krystalovým rytím, barevnou září, neonovým okrajem a zamačknutím dovnitř. |
 | `src/components/PWAInstallButton.tsx` | Skleněné tlačítko (kostka) instalace PWA v horní liště bez obalového rámečku (v `standalone` se skryje, na iOS otevře návod). |
-| `src/components/PWAUpdatePrompt.tsx` | Klidná skleněná nabídka v dolní části obrazovky zobrazená pouze tehdy, když je k dispozici nová verze Service Workeru (`Aktualizovat` / `Později`). |
+| `src/components/PWAUpdatePrompt.tsx` | Minimalistické skleněné tlačítko `Aktualizovat` / `Update`, které se zobrazí pouze tehdy, když je připravena nová verze Service Workeru. |
 | `src/components/ExitOverlay.tsx` | Klidná skleněná obrazovka se skleněnou kostkou návratu, pokud prohlížeč zablokuje `window.close()`. |
 | `src/components/HeaderBar.tsx` | Bezrámečková horní lišta s větším ozdobným pětibarevným logem `AURAL` (`Cinzel Decorative`) vlevo nahoře a skleněnými kostkami pro PWA, hudbu a přepínač `CS / EN` vpravo. |
 | `src/components/StepMenuGrid.tsx` | Úvodní obrazovka přímo pod sklem bez rámečků navíc, s pěti hudebními kostkami a kostkami `Začít` / `Ukončit`. |
 | `src/components/StepPracticeView.tsx` | Krok s číslem ve větě, pěti hudebními kostkami a skleněnými kostkami `Zpět` / `Další` / `Dokončit` přímo na skle bez obalového rámečku. |
 | `src/components/CompletionView.tsx` | Závěrečná obrazovka s melodií na hudebních kostkách a skleněnými kostkami `Znovu` / `Ukončit` přímo na desce. |
-| `src/components/PipapFooter.tsx` | Bezrámečkový neonový odkaz `PIPAP : DEV` (Facebook `pipap.tvorba`) a napojení `PWAUpdatePrompt` pro zobrazení výzvy při dostupné aktualizaci. |
+| `src/components/PipapFooter.tsx` | Bezrámečkový neonový odkaz `PIPAP : DEV` (Facebook `pipap.tvorba`) a minimalistické tlačítko `PWAUpdatePrompt` při dostupné aktualizaci. |
 
 ## Hlavní proměnné (`src/App.tsx`)
 

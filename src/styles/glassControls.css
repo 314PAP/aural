@@ -21,6 +21,11 @@
   padding: min(1.5vw, 1dvh, 0.48rem) min(2.4vw, 2dvh, 0.9rem);
 }
 
+.glass-cube-compact {
+  min-height: min(9.6vw, 8.4dvh, 2.3rem);
+  padding: min(1.1vw, 0.75dvh, 0.32rem) min(2.6vw, 2dvh, 0.82rem);
+}
+
 .glass-cube-action {
   min-height: min(13.4vw, 11.2dvh, 3.35rem);
   padding: min(3vw, 1.8dvh, 0.9rem) min(5.4vw, 4.6dvh, 2rem);
