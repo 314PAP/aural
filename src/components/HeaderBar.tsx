@@ -34,7 +34,7 @@ export function HeaderBar({
           onGoHome();
         }}
         aria-label={copy.brandTitle}
-        className="type-brand font-bold tracking-[0.22em] transition-transform duration-150 active:translate-y-[2px] active:scale-[0.96] px-[0.15em] py-[0.25em] whitespace-nowrap shrink-0 cursor-pointer bg-transparent border-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
+        className="type-brand font-bold transition-transform duration-150 active:translate-y-[2px] active:scale-[0.96] px-[0.1em] py-[0.18em] whitespace-nowrap shrink-0 cursor-pointer bg-transparent border-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
       >
         {letters.map((char, index) => {
           const palette = GROUNDING_STEPS[index % GROUNDING_STEPS.length].palette;
@@ -43,7 +43,7 @@ export function HeaderBar({
               key={`${char}-${index}`}
               style={{
                 color: palette.orbLight,
-                textShadow: `0 0 14px rgba(${palette.accentRgb}, 0.68)`,
+                textShadow: `0 0 18px rgba(${palette.accentRgb}, 0.72), 0 0 6px rgba(${palette.accentRgb}, 0.45)`,
               }}
             >
               {char}

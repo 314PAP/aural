@@ -3,6 +3,7 @@
 
 :root {
   color-scheme: dark;
+  --font-brand: "Cinzel Decorative", Georgia, serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --theme-deep: #03131b;
@@ -176,9 +177,10 @@
 
 /* Typografie výhradně přes clamp() — bez bílé barvy */
 .type-brand {
-  font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
-  letter-spacing: 0.14em;
+  font-family: var(--font-brand);
+  font-size: clamp(1.38rem, 2.65vw, 2.12rem);
+  line-height: 1;
+  letter-spacing: 0.16em;
 }
 
 .type-hero {

@@ -35,7 +35,7 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace **
 | `src/components/MusicalKeysBar.tsx` | Pět průhledných skleněných kostek se zaoblenými rohy přímo v desce (`.glass-cube-key`), s vnitřním krystalovým rytím, barevnou září, neonovým okrajem a zamačknutím dovnitř. |
 | `src/components/PWAInstallButton.tsx` | Skleněné tlačítko (kostka) instalace PWA v horní liště bez obalového rámečku (v `standalone` se skryje, na iOS otevře návod). |
 | `src/components/ExitOverlay.tsx` | Klidná skleněná obrazovka se skleněnou kostkou návratu, pokud prohlížeč zablokuje `window.close()`. |
-| `src/components/HeaderBar.tsx` | Bezrámečková horní lišta s pětibarevným logem `AURAL` vlevo nahoře a skleněnými kostkami pro PWA, hudbu a přepínač `CS / EN` vpravo. |
+| `src/components/HeaderBar.tsx` | Bezrámečková horní lišta s větším ozdobným pětibarevným logem `AURAL` (`Cinzel Decorative`) vlevo nahoře a skleněnými kostkami pro PWA, hudbu a přepínač `CS / EN` vpravo. |
 | `src/components/StepMenuGrid.tsx` | Úvodní obrazovka přímo pod sklem bez rámečků navíc, s pěti hudebními kostkami a kostkami `Začít` / `Ukončit`. |
 | `src/components/StepPracticeView.tsx` | Krok s číslem ve větě, pěti hudebními kostkami a skleněnými kostkami `Zpět` / `Další` / `Dokončit` přímo na skle bez obalového rámečku. |
 | `src/components/CompletionView.tsx` | Závěrečná obrazovka s melodií na hudebních kostkách a skleněnými kostkami `Znovu` / `Ukončit` přímo na desce. |
