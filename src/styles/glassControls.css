@@ -1,269 +1,208 @@
-/* Zapuštěný minimalistický skleněný ovládací panel a tlačítka v desce */
-.glass-control-dock {
-  position: relative;
-  border-radius: 1.75rem;
-  background: linear-gradient(
-    162deg,
-    rgba(2, 8, 18, 0.44) 0%,
-    rgba(var(--theme-accent-rgb), 0.08) 48%,
-    rgba(2, 6, 15, 0.52) 100%
-  );
-  border: 1px solid rgba(var(--theme-accent-rgb), 0.28);
-  box-shadow:
-    inset 0 2px 10px rgba(0, 0, 0, 0.54),
-    inset 0 1px 0 rgba(var(--theme-accent-rgb), 0.3),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.16),
-    0 14px 40px -18px rgba(var(--theme-accent-rgb), 0.42);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-}
-
-.glass-topbar-dock {
-  border-radius: 9999px;
-  background: linear-gradient(
-    158deg,
-    rgba(2, 8, 18, 0.5) 0%,
-    rgba(var(--theme-accent-rgb), 0.09) 100%
-  );
-  border: 1px solid rgba(var(--theme-accent-rgb), 0.26);
-  box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.56),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.22),
-    0 6px 24px -12px rgba(var(--theme-accent-rgb), 0.38);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-}
-
-/* Tlačítka přímo v desce — svítí barvou kroku, při stisku se kliknou dovnitř a vrátí */
-.liquid-btn-primary,
-.liquid-btn-glass {
+/* Skleněné kostky přímo v jednolité desce — hranaté se zaoblenými rohy, průhledné, neonový okraj */
+.glass-cube-btn,
+.glass-cube-primary,
+.glass-cube-key {
+  --cube-rgb: var(--theme-accent-rgb);
   position: relative;
   overflow: hidden;
+  border-radius: clamp(0.66rem, 1.4vw, 0.9rem);
   transform: translateY(0) scale(1);
   transition:
-    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 185ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms ease,
     color 220ms ease,
     background 220ms ease;
 }
 
-.liquid-btn-primary {
+.glass-cube-btn {
+  border: 1.25px solid rgba(var(--cube-rgb), 0.68);
+  background:
+    radial-gradient(circle at 50% 54%, rgba(var(--cube-rgb), 0.24) 0%, rgba(var(--cube-rgb), 0.07) 64%, rgba(2, 8, 18, 0.24) 100%),
+    linear-gradient(155deg, rgba(var(--cube-rgb), 0.14) 0%, rgba(3, 10, 22, 0.18) 54%, rgba(var(--cube-rgb), 0.22) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--cube-rgb), 0.52),
+    inset 0 -2px 8px rgba(var(--cube-rgb), 0.22),
+    inset 0 0 16px rgba(var(--cube-rgb), 0.26),
+    0 0 16px -3px rgba(var(--cube-rgb), 0.62),
+    0 6px 16px -8px rgba(0, 0, 0, 0.58);
+}
+
+.glass-cube-primary {
   color: var(--theme-text);
-  background: linear-gradient(
-    162deg,
-    rgba(4, 14, 28, 0.36) 0%,
-    rgba(var(--theme-accent-rgb), 0.24) 52%,
-    rgba(var(--theme-accent-rgb), 0.38) 100%
-  );
-  border: 1px solid rgba(var(--theme-accent-rgb), 0.56);
+  border: 1.5px solid rgba(var(--cube-rgb), 0.88);
+  background:
+    radial-gradient(circle at 50% 52%, rgba(var(--cube-rgb), 0.34) 0%, rgba(var(--cube-rgb), 0.14) 62%, rgba(3, 11, 24, 0.22) 100%),
+    linear-gradient(152deg, rgba(var(--cube-rgb), 0.2) 0%, rgba(3, 10, 22, 0.14) 50%, rgba(var(--cube-rgb), 0.3) 100%);
   box-shadow:
-    inset 0 2px 6px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(var(--theme-accent-rgb), 0.42),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.62),
-    0 0 18px -4px rgba(var(--theme-accent-rgb), 0.56),
-    0 1px 0 rgba(var(--theme-accent-rgb), 0.28);
-  text-shadow: 0 0 14px rgba(var(--theme-accent-rgb), 0.56);
-  animation: primary-glass-glow 6.4s ease-in-out infinite;
+    inset 0 1.5px 0 rgba(var(--cube-rgb), 0.68),
+    inset 0 -2px 10px rgba(var(--cube-rgb), 0.34),
+    inset 0 0 22px rgba(var(--cube-rgb), 0.4),
+    0 0 22px -2px rgba(var(--cube-rgb), 0.78),
+    0 8px 20px -8px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 0 14px rgba(var(--cube-rgb), 0.62);
+  animation: cube-primary-neon 6.4s ease-in-out infinite;
 }
 
-.liquid-btn-glass {
-  background: linear-gradient(
-    165deg,
-    rgba(3, 9, 20, 0.46) 0%,
-    rgba(6, 16, 30, 0.28) 54%,
-    rgba(var(--theme-accent-rgb), 0.14) 100%
-  );
-  border: 1px solid rgba(var(--theme-accent-rgb), 0.3);
+.glass-cube-key {
+  width: clamp(3.15rem, 6.9vw, 4.55rem);
+  aspect-ratio: 1 / 1;
+  border-radius: clamp(0.75rem, 1.75vw, 1.05rem);
+  border: 1.5px solid rgba(var(--cube-rgb), 0.78);
+  background:
+    radial-gradient(circle at 50% 54%, rgba(var(--cube-rgb), 0.34) 0%, rgba(var(--cube-rgb), 0.12) 60%, rgba(2, 8, 18, 0.22) 100%),
+    linear-gradient(150deg, rgba(var(--cube-rgb), 0.2) 0%, rgba(2, 9, 20, 0.16) 52%, rgba(var(--cube-rgb), 0.28) 100%);
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.54),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.28),
-    0 0 14px -5px rgba(var(--theme-accent-rgb), 0.36),
-    0 1px 0 rgba(var(--theme-accent-rgb), 0.16);
+    inset 0 1.5px 0 rgba(var(--cube-rgb), 0.65),
+    inset 0 -2px 10px rgba(var(--cube-rgb), 0.32),
+    inset 0 0 18px rgba(var(--cube-rgb), 0.36),
+    0 0 18px -2px rgba(var(--cube-rgb), 0.68),
+    0 8px 18px -8px rgba(0, 0, 0, 0.6);
 }
 
-.liquid-btn-primary::before,
-.liquid-btn-glass::before {
+.glass-cube-key[data-active="true"],
+.glass-cube-key[data-playing="true"] {
+  border-color: rgba(var(--cube-rgb), 0.96);
+  background:
+    radial-gradient(circle at 50% 52%, rgba(var(--cube-rgb), 0.54) 0%, rgba(var(--cube-rgb), 0.22) 62%, rgba(2, 8, 18, 0.2) 100%),
+    linear-gradient(150deg, rgba(var(--cube-rgb), 0.28) 0%, rgba(2, 10, 22, 0.12) 50%, rgba(var(--cube-rgb), 0.4) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(var(--cube-rgb), 0.85),
+    inset 0 -2px 12px rgba(var(--cube-rgb), 0.48),
+    inset 0 0 26px rgba(var(--cube-rgb), 0.58),
+    0 0 26px 0px rgba(var(--cube-rgb), 0.88),
+    0 8px 20px -8px rgba(0, 0, 0, 0.62);
+}
+
+/* Průsvitný světelný záblesk přes hranu skleněné kostky */
+.glass-cube-btn::before,
+.glass-cube-primary::before,
+.glass-cube-key::before {
   content: "";
   position: absolute;
-  inset: -40% auto -40% -65%;
-  width: 52%;
+  inset: -40% auto -40% -70%;
+  width: 54%;
   transform: skewX(-24deg) translateX(0);
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(var(--theme-accent-rgb), 0.32) 50%,
+    rgba(var(--cube-rgb), 0.34) 50%,
     transparent 100%
   );
   pointer-events: none;
   transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.liquid-btn-primary:hover::before,
-.liquid-btn-glass:hover::before,
-.liquid-btn-primary:focus-visible::before {
+.glass-cube-btn:hover::before,
+.glass-cube-primary:hover::before,
+.glass-cube-primary:focus-visible::before,
+.glass-cube-key:hover::before,
+.glass-cube-key[data-playing="true"]::before,
+.glass-cube-key[data-pressed="true"]::before {
   transform: skewX(-24deg) translateX(420%);
 }
 
-.liquid-btn-primary:hover {
-  border-color: rgba(var(--theme-accent-rgb), 0.78);
+.glass-cube-btn:hover {
+  border-color: rgba(var(--cube-rgb), 0.9);
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.44),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.8),
-    0 0 24px -2px rgba(var(--theme-accent-rgb), 0.74),
-    0 1px 0 rgba(var(--theme-accent-rgb), 0.36);
+    inset 0 1.5px 0 rgba(var(--cube-rgb), 0.66),
+    inset 0 0 20px rgba(var(--cube-rgb), 0.34),
+    0 0 22px -2px rgba(var(--cube-rgb), 0.78);
 }
 
-.liquid-btn-glass:hover {
-  border-color: rgba(var(--theme-accent-rgb), 0.52);
+.glass-cube-primary:hover,
+.glass-cube-key:hover {
+  border-color: rgba(var(--cube-rgb), 1);
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.48),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.42),
-    0 0 18px -3px rgba(var(--theme-accent-rgb), 0.52);
+    inset 0 1.5px 0 rgba(var(--cube-rgb), 0.84),
+    inset 0 0 26px rgba(var(--cube-rgb), 0.52),
+    0 0 28px 0px rgba(var(--cube-rgb), 0.92);
 }
 
-/* Reakce na kliknutí: ponoří se dovnitř do desky a plynule se vrátí */
-@keyframes glass-click-rebound {
-  0% { transform: translateY(0) scale(1); }
-  36% {
-    transform: translateY(3px) scale(0.94);
-    box-shadow:
-      inset 0 6px 14px rgba(0, 0, 0, 0.88),
-      inset 0 1px 3px rgba(0, 0, 0, 0.82),
-      0 0 22px -2px rgba(var(--theme-accent-rgb), 0.72);
+/* Fyzické zamačknutí dovnitř do skleněné desky a plynulé vrácení */
+@keyframes glass-cube-rebound {
+  0% {
+    transform: translateY(0) scale(1);
   }
-  100% { transform: translateY(0) scale(1); }
+  36% {
+    transform: translateY(3.5px) scale(0.91);
+    box-shadow:
+      inset 0 7px 16px rgba(0, 0, 0, 0.86),
+      inset 0 0 24px rgba(var(--cube-rgb), 0.56),
+      0 0 24px 0px rgba(var(--cube-rgb), 0.86);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
 }
 
-.liquid-btn-primary:active,
-.liquid-btn-glass:active {
-  transform: translateY(3px) scale(0.945);
-  transition-duration: 75ms;
+.glass-cube-btn:active,
+.glass-cube-primary:active,
+.glass-cube-key:active {
+  transform: translateY(3.5px) scale(0.91);
+  transition-duration: 70ms;
   animation: none;
   box-shadow:
-    inset 0 6px 14px rgba(0, 0, 0, 0.86),
-    inset 0 1px 3px rgba(0, 0, 0, 0.8),
-    inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.16),
-    0 0 18px -2px rgba(var(--theme-accent-rgb), 0.6);
+    inset 0 7px 16px rgba(0, 0, 0, 0.88),
+    inset 0 1px 4px rgba(0, 0, 0, 0.78),
+    inset 0 0 22px rgba(var(--cube-rgb), 0.52),
+    0 0 20px 0px rgba(var(--cube-rgb), 0.78);
 }
 
-.liquid-btn-primary[data-pressed="true"],
-.liquid-btn-glass[data-pressed="true"] {
-  animation: glass-click-rebound 280ms cubic-bezier(0.22, 1, 0.36, 1);
+.glass-cube-btn[data-pressed="true"],
+.glass-cube-primary[data-pressed="true"],
+.glass-cube-key[data-pressed="true"],
+.glass-cube-key[data-playing="true"] {
+  animation: glass-cube-rebound 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Osmiúhelníková hudební tlačítka zasazená v desce — svítí svými vlastními barvami */
-.oct-stage {
-  perspective: 760px;
+/* Vnitřní světlo kostky dýchající vlastní barvou */
+@keyframes cube-core-glow {
+  0%, 100% { opacity: 0.64; }
+  50% { opacity: 1; }
 }
 
-.oct-well {
-  width: clamp(3.15rem, 6.9vw, 4.65rem);
-  aspect-ratio: 1 / 1;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
-  background: linear-gradient(
-    162deg,
-    rgba(2, 10, 22, 0.36) 0%,
-    rgba(4, 16, 32, 0.18) 54%,
-    rgba(var(--oct-rgb, var(--theme-accent-rgb)), 0.24) 100%
-  );
-  box-shadow:
-    inset 0 2.5px 7px rgba(0, 0, 0, 0.62),
-    inset 0 -1.5px 4px rgba(var(--oct-rgb, var(--theme-accent-rgb)), 0.44);
-  padding: 3%;
+.cube-core-glow {
+  animation: cube-core-glow 6s ease-in-out infinite;
 }
 
-.oct-liquid-btn {
-  width: 100%;
-  height: 100%;
-  transform: translateY(0) scale(1);
-  transition:
-    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 240ms ease;
-}
-
-.oct-sheen-bar {
-  transform: translateX(-60px) rotate(28deg);
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes oct-sheen-glide {
-  0% { transform: translateX(-56px) rotate(28deg); }
-  100% { transform: translateX(132px) rotate(28deg); }
-}
-
-@keyframes oct-click-rebound {
-  0% { transform: translateY(0) scale(1); }
-  38% { transform: translateY(3.5px) scale(0.88); }
-  100% { transform: translateY(0) scale(1); }
-}
-
-.oct-liquid-btn:hover {
-  transform: translateY(-0.5px) scale(1.01);
-}
-
-.oct-liquid-btn:hover .oct-sheen-bar {
-  animation: oct-sheen-glide 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.oct-liquid-btn:active {
-  transform: translateY(3.5px) scale(0.88);
-  transition-duration: 75ms;
-}
-
-.oct-liquid-btn[data-pressed="true"],
-.oct-liquid-btn[data-playing="true"] {
-  animation: oct-click-rebound 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.oct-liquid-btn[data-playing="true"] .oct-sheen-bar,
-.oct-liquid-btn[data-pressed="true"] .oct-sheen-bar {
-  animation: oct-sheen-glide 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Pomalé svícení osmiúhelníků jejich vlastními barvami */
-@keyframes oct-glow-breath {
-  0%, 100% { opacity: 0.62; }
-  50% { opacity: 0.98; }
-}
-
-.oct-glow-breath {
-  animation: oct-glow-breath 6s ease-in-out infinite;
-}
-
-@keyframes primary-glass-glow {
+@keyframes cube-primary-neon {
   0%, 100% {
     box-shadow:
-      inset 0 2px 6px rgba(0, 0, 0, 0.5),
-      inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.54),
-      0 0 16px -4px rgba(var(--theme-accent-rgb), 0.46);
+      inset 0 1.5px 0 rgba(var(--cube-rgb), 0.64),
+      inset 0 0 20px rgba(var(--cube-rgb), 0.34),
+      0 0 18px -3px rgba(var(--cube-rgb), 0.66);
   }
   50% {
     box-shadow:
-      inset 0 2px 6px rgba(0, 0, 0, 0.46),
-      inset 0 -1px 0 rgba(var(--theme-accent-rgb), 0.78),
-      0 0 24px -2px rgba(var(--theme-accent-rgb), 0.74);
+      inset 0 1.5px 0 rgba(var(--cube-rgb), 0.84),
+      inset 0 0 28px rgba(var(--cube-rgb), 0.5),
+      0 0 28px 0px rgba(var(--cube-rgb), 0.9);
   }
+}
+
+/* Klidné dýchání světelné hrany u neaktivních tlačítek bez blikání */
+.cube-stage {
+  perspective: 760px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .oct-liquid-btn,
-  .oct-sheen-bar,
-  .oct-glow-breath,
-  .liquid-btn-primary,
-  .liquid-btn-glass {
+  .glass-cube-primary,
+  .cube-core-glow,
+  .glass-cube-btn[data-pressed="true"],
+  .glass-cube-primary[data-pressed="true"],
+  .glass-cube-key[data-pressed="true"],
+  .glass-cube-key[data-playing="true"] {
     animation: none;
   }
 
-  .oct-liquid-btn,
-  .liquid-btn-primary,
-  .liquid-btn-glass,
-  .liquid-btn-primary::before,
-  .liquid-btn-glass::before {
+  .glass-cube-btn,
+  .glass-cube-primary,
+  .glass-cube-key,
+  .glass-cube-btn::before,
+  .glass-cube-primary::before,
+  .glass-cube-key::before {
     transition: none;
   }
 }
+

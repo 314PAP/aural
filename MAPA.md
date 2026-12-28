@@ -16,10 +16,10 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. K
 | `README.md` | Návod ke spuštění a bezpečnému nasazení na GitHub Pages (pravidla pro úpravy v AI Studio). |
 | `vite.config.ts` | Konfigurace Vite s `base: '/uzemneni-54321/'` pro produkční build na GitHub Pages (a `/` při lokálním dev serveru) + `vite-plugin-pwa` (manifest, ikony, Workbox offline cache). |
 | `.github/workflows/deploy.yml` | GitHub Actions workflow pro automatický build (`dist`) a nasazení na GitHub Pages při každém pushi do `main`. |
-| `src/index.css` | Tailwind v4, import `src/styles/glassControls.css`, souvislá skleněná deska s projekcí barev mandaly (`.under-glass-pane`), pomalá rotace posvátné geometrie (`.sacred-orbit-slow`), plynoucí barevné tvary (`.aurora-blob-*`), modální sklo (`.glass-sheet-dialog`), bezrámečkový neonový odkaz (`.pipap-dev-neon`), typografie `clamp()`, bezpečná zóna notch (`.safe-shell`). |
-| `src/styles/glassControls.css` | Minimalistický skleněný ovládací panel (`.glass-control-dock`, `.glass-topbar-dock`), tlačítka v desce svítící svými barvami se zamačknutím dovnitř a plynulým návratem (`glass-click-rebound`, `oct-click-rebound`, `.oct-well`, `.oct-liquid-btn`). |
+| `src/index.css` | Tailwind v4, import `src/styles/glassControls.css`, jednolitá souvislá skleněná deska s projekcí barev mandaly a pozadí (`.under-glass-pane`, `.over-glass-glaze`), pomalá rotace posvátné geometrie (`.sacred-orbit-slow`), plynoucí barevné tvary (`.aurora-blob-*`), modální sklo (`.glass-sheet-dialog`), bezrámečkový neonový odkaz (`.pipap-dev-neon`), typografie `clamp()`, bezpečná zóna notch (`.safe-shell`). |
+| `src/styles/glassControls.css` | Skleněné kostky přímo v desce (`.glass-cube-btn`, `.glass-cube-primary`, `.glass-cube-key`) — hranaté se zaoblenými rohy, průhledné, vnitřní barevná záře, neonový okraj, zamačknutí dovnitř a návrat (`glass-cube-rebound`). |
 | `src/main.tsx` | Vstupní bod React aplikace. |
-| `src/App.tsx` | Hlavní orchestrátor stavů, synchronizace palety přes `useLayoutEffect`, automatické spuštění hudby po prvním klepnutí, ukázková melodie na konci, akce `Ukončit` (`window.close()` + `ExitOverlay`), vrstva `.under-glass-pane` a klávesové zkratky (`1–5`, šipky, `Escape`). |
+| `src/App.tsx` | Hlavní orchestrátor stavů, synchronizace palety přes `useLayoutEffect`, automatické spuštění hudby po prvním klepnutí, ukázková melodie na konci, akce `Ukončit` (`window.close()` + `ExitOverlay`), jednolitá skleněná vrstva `.under-glass-pane` / `.over-glass-glaze` a klávesové zkratky (`1–5`, šipky, `Escape`). |
 | `src/hooks/usePWAInstall.ts` | Hook pro instalaci PWA (`beforeinstallprompt`, `appinstalled`, detekce `standalone` a iOS Safari). |
 | `src/hooks/usePressPulse.ts` | Taktilní zpětná vazba tlačítek (`pressedKey`, `triggerPress`) pro zamačknutí dovnitř do skla a návrat. |
 | `src/data/groundingTypes.ts` | TypeScript typy včetně rozšířené `MandalaConfig` (`accentAltRgb`, `deepRgb`) a `UiCopy` pro `Ukončit` i instalaci PWA. |
@@ -32,13 +32,13 @@ Přehled všech souborů, komponent, tříd a hlavních proměnných aplikace. K
 | `src/components/SacredGeometryBackdrop.tsx` | Živé barevné tvary a jasně svítící posvátná geometrie s průsečíkovými uzly, jemnou rotací, hvězdným prachem a lomovými oblouky. |
 | `src/components/MandalaStage.tsx` | Celoplošné plátno za sklem kombinující celoplošné animace okolo mandaly, hladký přechod tvarů a vycentrovanou dotykovou plochu mandaly. |
 | `src/components/NumberAnnouncement.tsx` | Plovoucí číslo v barvě aktuálního kroku, které při přechodu jemně přiletí a odletí. |
-| `src/components/MusicalKeysBar.tsx` | Pět průhledných osmiúhelníkových tlačítek zasazených do desky (`.oct-well`), svítících vlastními barvami se stiskem dovnitř a návratem. |
-| `src/components/PWAInstallButton.tsx` | Skleněné tlačítko instalace PWA v minimalistické horní liště (v `standalone` se skryje, na iOS otevře návod). |
-| `src/components/ExitOverlay.tsx` | Klidná skleněná obrazovka s možností návratu, pokud prohlížeč zablokuje `window.close()`. |
-| `src/components/HeaderBar.tsx` | Minimalistická skleněná horní lišta se značkou, instalací PWA, hudbou a přepínačem `CS / EN`. |
-| `src/components/StepMenuGrid.tsx` | Úvodní obrazovka s minimalistickým skleněným panelem (`.glass-control-dock`), osmiúhelníky a tlačítky `Začít` / `Ukončit`. |
-| `src/components/StepPracticeView.tsx` | Krok s číslem ve větě a minimalistickým skleněným panelem (`Zpět` / `Další` / `Dokončit`). |
-| `src/components/CompletionView.tsx` | Závěrečná obrazovka s melodií na osmiúhelnících a minimalistickým skleněným panelem (`Znovu` / `Ukončit`). |
+| `src/components/MusicalKeysBar.tsx` | Pět průhledných skleněných kostek se zaoblenými rohy přímo v desce (`.glass-cube-key`), s vnitřním barevným světlem, neonovým okrajem a zamačknutím dovnitř. |
+| `src/components/PWAInstallButton.tsx` | Skleněné tlačítko (kostka) instalace PWA v horní liště bez obalového rámečku (v `standalone` se skryje, na iOS otevře návod). |
+| `src/components/ExitOverlay.tsx` | Klidná skleněná obrazovka se skleněnou kostkou návratu, pokud prohlížeč zablokuje `window.close()`. |
+| `src/components/HeaderBar.tsx` | Bezrámečková horní lišta se značkou `5-4-3-2-1` a skleněnými kostkami pro PWA, hudbu a přepínač `CS / EN`. |
+| `src/components/StepMenuGrid.tsx` | Úvodní obrazovka přímo pod sklem bez rámečků navíc, s pěti hudebními kostkami a kostkami `Začít` / `Ukončit`. |
+| `src/components/StepPracticeView.tsx` | Krok s číslem ve větě, pěti hudebními kostkami a skleněnými kostkami `Zpět` / `Další` / `Dokončit` přímo na skle bez obalového rámečku. |
+| `src/components/CompletionView.tsx` | Závěrečná obrazovka s melodií na hudebních kostkách a skleněnými kostkami `Znovu` / `Ukončit` přímo na desce. |
 | `src/components/PipapFooter.tsx` | Bezrámečkový neonový animovaný odkaz `PIPAP : DEV` směřující na Facebook (`pipap.tvorba`). |
 
 ## Hlavní proměnné (`src/App.tsx`)

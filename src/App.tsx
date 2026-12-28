@@ -339,6 +339,7 @@ export default function App() {
     <>
       <SacredGeometryBackdrop />
       <div className="under-glass-pane" aria-hidden="true" />
+      <div className="over-glass-glaze" aria-hidden="true" />
       <div className="safe-shell flex-1 flex flex-col items-center justify-between min-h-[100dvh] w-full max-w-[min(100%,72rem)] mx-auto gap-[clamp(0.75rem,2vh,1.4rem)]">
         <HeaderBar
             locale={locale}

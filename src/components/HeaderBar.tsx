@@ -31,13 +31,13 @@ export function HeaderBar({
           triggerPress('brand');
           onGoHome();
         }}
-        className="liquid-btn-plain type-brand font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent)] transition-all duration-200 active:translate-y-[2px] active:scale-[0.96] px-[0.15em] py-[0.25em] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
+        className="type-brand font-semibold text-[var(--theme-text)] hover:text-[var(--theme-accent)] transition-all duration-200 active:translate-y-[2px] active:scale-[0.96] px-[0.15em] py-[0.25em] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
         style={{ textShadow: '0 0 18px rgba(var(--theme-accent-rgb), 0.48)' }}
       >
         {copy.brandTitle}
       </button>
 
-      <div className="glass-topbar-dock flex items-center gap-[0.35rem] p-[0.28rem] shrink-0">
+      <div className="flex items-center gap-[0.45rem] shrink-0">
         <PWAInstallButton copy={copy} />
 
         <button
@@ -49,10 +49,10 @@ export function HeaderBar({
             triggerPress('music');
             onToggleMusic();
           }}
-          className="liquid-btn-glass type-meta inline-flex items-center gap-[0.4em] px-[0.75em] py-[0.44em] min-h-[2.3rem] rounded-full whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+          className="glass-cube-btn type-meta inline-flex items-center justify-center gap-[0.42em] px-[0.78em] py-[0.44em] min-h-[2.5rem] min-w-[2.5rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
           style={{
             color: musicEnabled ? 'var(--theme-text)' : 'var(--theme-text-soft)',
-            opacity: musicEnabled ? 1 : 0.84,
+            opacity: musicEnabled ? 1 : 0.86,
           }}
         >
           {musicEnabled ? (
@@ -68,7 +68,7 @@ export function HeaderBar({
         <div
           role="group"
           aria-label={copy.langSwitchAria}
-          className="inline-flex items-center gap-[0.15rem] shrink-0"
+          className="inline-flex items-center gap-[0.35rem] shrink-0"
         >
           {(['cs', 'en'] as const).map((lang) => {
             const active = locale === lang;
@@ -82,21 +82,13 @@ export function HeaderBar({
                   triggerPress(`lang-${lang}`);
                   onSelectLocale(lang);
                 }}
-                className="liquid-btn-glass relative z-10 type-meta font-semibold uppercase px-[0.62em] py-[0.35em] min-h-[2.3rem] min-w-[2.45rem] rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--theme-accent)]"
+                className={`${active ? 'glass-cube-primary' : 'glass-cube-btn'} relative z-10 type-meta font-semibold uppercase inline-flex items-center justify-center px-[0.68em] py-[0.38em] min-h-[2.5rem] min-w-[2.55rem] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]`}
                 style={{
-                  color: active ? 'var(--theme-text)' : 'var(--theme-text-muted)',
-                  borderColor: active
-                    ? 'rgba(var(--theme-accent-rgb), 0.56)'
-                    : 'rgba(var(--theme-accent-rgb), 0.14)',
-                  boxShadow: active
-                    ? 'inset 0 2px 5px rgba(0, 0, 0, 0.52), 0 0 14px -4px rgba(var(--theme-accent-rgb), 0.56)'
-                    : 'none',
-                  background: active
-                    ? 'linear-gradient(160deg, rgba(2, 8, 18, 0.36), rgba(var(--theme-accent-rgb), 0.28))'
-                    : 'transparent',
+                  color: active ? 'var(--theme-text)' : 'var(--theme-text-soft)',
+                  opacity: active ? 1 : 0.84,
                 }}
               >
-                {lang.toUpperCase()}
+                <span className="relative z-10">{lang.toUpperCase()}</span>
               </button>
             );
           })}
